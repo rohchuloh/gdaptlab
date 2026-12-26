@@ -17,3 +17,10 @@
 ## 고칠 수 있는 곳
 - 단지 추가·이름 수정: `complexes.json` (강동구 전체 자료를 보관하므로 다시 받을 필요 없음)
 - 기준 키워드: `keywords.json` (한 번 정하면 되도록 바꾸지 않기)
+
+## 시황브리핑 영상 넣기
+`docs/videos.json`에 한 줄씩 추가하면 메인·메뉴·해당 단지 페이지에 자동으로 나타납니다. 비어 있으면(`[]`) 시황브리핑은 화면에 보이지 않습니다.
+```json
+[{"apt":"kolon","url":"https://youtube.com/shorts/영상ID","title":"코오롱1차 1월 시황브리핑","date":"2027-01-12"}]
+```
+`apt`는 `complexes.json`의 id입니다.

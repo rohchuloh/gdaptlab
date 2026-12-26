@@ -44,7 +44,7 @@ a{color:inherit}button{font:inherit;color:inherit}.in{max-width:1180px;margin:au
     <button class="t" data-go="today">국민평형 시세</button>
     <button class="t" data-go="trend">관심 키워드</button>
     <button class="t" data-search>단지 찾기</button>
-    <button class="t" data-go="videos">시황브리핑</button>
+    <button class="t" data-go="videos" id="navVid" hidden>시황브리핑</button>
     <button class="sicon" data-search aria-label="단지 찾기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
     <button class="btn" data-form="sell">매물 내놓기</button>
   </nav>
@@ -178,17 +178,13 @@ td .na{color:var(--sub);font-weight:400}
 .vid .ph span{position:absolute;left:14px;top:14px;font-weight:800;font-size:18px;line-height:1.3;max-width:80%}
 .vid .ph i{width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-style:normal;font-size:22px}
 .vid p{padding:12px 14px;font-weight:600;font-size:15px}
+.vid{display:block;text-decoration:none;color:inherit}.vid .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.vid .ph i{position:relative}.vid small{display:block;color:var(--sub);font-weight:500;font-size:13px;margin-top:2px}
 @media(max-width:640px){.vids{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.vid:nth-child(3){display:none}}
 </style>
-<section class="sec" id="videos"><div class="in">
-  <h2>이번 달 시황브리핑</h2>
-  <p>단지별 시세 흐름을 연구소장이 직접 브리핑합니다. 유튜브에 올리면 단지 페이지와 이곳에 자동으로 들어옵니다.</p>
-  <div class="vids">
-    <div class="vid"><div class="ph"><span>[코오롱1차]<br>1월 시황브리핑</span><i>▶</i></div><p>코오롱1차 2027년 1월 시황브리핑</p></div>
-    <div class="vid"><div class="ph"><span>[성내이편한세상1차]<br>1월 시황브리핑</span><i>▶</i></div><p>성내이편한세상1차 2027년 1월 시황브리핑</p></div>
-    <div class="vid"><div class="ph"><span>[올림픽파크포레온]<br>1월 시황브리핑</span><i>▶</i></div><p>올림픽파크포레온 2027년 1월 시황브리핑</p></div>
-  </div>
-  <p class="note" style="margin-top:10px">예시 자리: 실제 유튜브 영상이 연결되기 전 모습입니다.</p>
+<section class="sec" id="videos" hidden><div class="in">
+  <h2>시황브리핑</h2>
+  <p>단지별 시세 흐름을 연구소장이 직접 브리핑합니다.</p>
+  <div class="vids" id="vidList"></div>
 </div></section>
 </main>
 
@@ -238,7 +234,7 @@ td .na{color:var(--sub);font-weight:400}
       <div><b>19개</b><span>강동구 7개 동 대표 단지</span></div>
       <div><b>매일</b><span>국토교통부 실거래 자동 갱신</span></div>
       <div><b>월·분기·연도</b><span>매매·전세·월세 시세 흐름</span></div>
-      <div><b>월 1회</b><span>연구소장의 단지별 시황브리핑</span></div>
+      <div><b>10년</b><span>2017년부터 쌓아 온 실거래 데이터</span></div>
     </div>
   </div></section>
   <section class="sec" style="background:var(--soft)"><div class="in">
@@ -321,8 +317,8 @@ td .na{color:var(--sub);font-weight:400}
     <div id="charts"></div>
     <p class="note" id="chartNote"></p>
 
-    <h2 style="margin-top:48px;font-size:24px">이 단지 시황브리핑</h2>
-    <div class="vids" style="margin-top:16px;grid-template-columns:minmax(0,240px)"><div class="vid"><div class="ph"><span id="aVidT"></span><i>▶</i></div><p>예시 자리: 유튜브 연결 후 최신 영상이 들어옵니다</p></div></div>
+    <div id="aVid" hidden><h2 style="margin-top:48px;font-size:24px">이 단지 시황브리핑</h2>
+    <div class="vids" id="aVidList" style="margin-top:16px;grid-template-columns:repeat(auto-fill,minmax(0,240px))"></div></div>
 
     <h2 style="margin-top:48px;font-size:24px" id="dealsH">최근 거래</h2>
     <div class="scroll" style="margin-top:12px"><table><thead><tr><th>계약일</th><th>전용</th><th>층</th><th id="dealsP">금액</th></tr></thead><tbody id="dealRows"></tbody></table></div>
@@ -387,6 +383,12 @@ function fitLogo(){const b=document.querySelector('.logo .lt b'),m=document.quer
   m.style.letterSpacing='0px';const t=m.textContent.length,gap=(b.getBoundingClientRect().width-m.getBoundingClientRect().width)/(t-1);
   m.style.letterSpacing=gap+'px';m.style.marginRight=(-gap)+'px'}
 fitLogo();addEventListener('resize',fitLogo);document.fonts&&document.fonts.ready.then(fitLogo);
+// 시황브리핑: videos.json 에 영상이 있을 때만 보인다
+let V=[];
+const ytid=u=>(u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/)||[])[1];
+const vcard=v=>{const id=ytid(v.url),a=A.find(x=>x.id===v.apt);return `<a class="vid" href="${v.url}" target="_blank" rel="noopener"><div class="ph">${id?`<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy">`:''}<i>▶</i></div><p>${v.title||((a?a.n:'')+' 시황브리핑')}<small>${(v.date||'').replace(/-/g,'.')}</small></p></a>`};
+fetch('videos.json').then(r=>r.ok?r.json():[]).then(j=>{V=(j||[]).filter(v=>v.url).sort((x,y)=>(y.date||'').localeCompare(x.date||''));
+  if(!V.length)return;$('videos').hidden=false;$('navVid').hidden=false;$('vidList').innerHTML=V.slice(0,3).map(vcard).join('');if(cur)route()}).catch(()=>{});
 const DONGS=['성내동','천호동','둔촌동','암사동','고덕동','명일동','상일동'];
 const TN={S:'매매',J:'전세',M:'월세'};
 let D={},st={t:'S',u:'q',a:null,r:'5'};
@@ -503,7 +505,7 @@ function apt(id){
   const a=A.find(x=>x.id===id);if(!a)return route('');
   $('home').hidden=true;$('about').hidden=true;$('form').hidden=true;$('apt').hidden=false;$('band').hidden=true;scrollTo(0,0);
   $('aName').textContent=a.n;$('aInfo').innerHTML=infoHTML(a.id);$('aMeta').textContent=`강동구 ${a.d}`;
-  $('aVidT').innerHTML=`[${a.n}]<br>시황브리핑`;$('ctaH').textContent=`${a.n}, 지금 내놓으면 얼마일까요?`;
+  {const mine=V.filter(v=>v.apt===a.id);$('aVid').hidden=!mine.length;$('aVidList').innerHTML=mine.slice(0,3).map(vcard).join('')}$('ctaH').textContent=`${a.n}, 지금 내놓으면 얼마일까요?`;
   cur=a.n;
   st.a=null;render(a);
 }
