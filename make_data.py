@@ -46,7 +46,22 @@ def main():
     allrows=[x for v in out.values() for x in v]
     asof=max((x[1] for x in allrows),default='')
     OUT.mkdir(exist_ok=True)
-    (OUT/'data.json').write_text(json.dumps({'asof':asof,'apts':out},ensure_ascii=False,separators=(',',':')),'utf-8')
+    # 강동 시장 흐름(연간): 19개 단지 59·84㎡ 매매 중간값 + 강동구 전체 아파트 매매 건수
+    from statistics import median
+    p59=defaultdict(list); p84=defaultdict(list); vol=Counter()
+    for v in out.values():
+        for x in v:
+            if x[0]!='S': continue
+            ar=int(x[2]); yy=x[1][:4]
+            if 58<=ar<=61: p59[yy].append(x[4])
+            if 83<=ar<=86: p84[yy].append(x[4])
+    for kind,r in rows:
+        if kind=='trade' and r.get('cdealType')!='O' and r.get('dealYear'): vol[r['dealYear']]+=1
+    ys=sorted(vol)
+    market={'years':ys,'vol':[vol[y] for y in ys],
+            'p59':[round(median(p59[y])) if p59[y] else None for y in ys],'n59':[len(p59[y]) for y in ys],
+            'p84':[round(median(p84[y])) if p84[y] else None for y in ys],'n84':[len(p84[y]) for y in ys]}
+    (OUT/'data.json').write_text(json.dumps({'asof':asof,'market':market,'apts':out},ensure_ascii=False,separators=(',',':')),'utf-8')
     nm={a['id']:a['name'] for a in APTS}
     log=[f'자료 기준: {asof} 계약분까지',
          '단지별 건수 (매매/전세/월세, 가장 오래된 거래):']+[
