@@ -59,11 +59,11 @@ def summary(v):
     if line:
         st=', '.join(x.strip()+('' if x.strip().endswith('역') else '역') for x in st.split(',') if x.strip() and '지하철' not in x)
         o['tr']=' '.join(x for x in (line,st,('도보 '+tm.replace('이내',' 이내')) if tm else '') if x)
-    # 전용면적 구간별 세대수. 네 구간 합이 세대수와 맞거나, 마지막 두 구간이 같은 숫자로 중복 기록된 경우만 쓴다
+    # 전용면적 구간별 세대수. 네 구간 합 또는 앞 세 구간 합이 세대수와 정확히 맞을 때만 쓴다
     m60,m85,m135,m136=(num(b.get(k)) for k in ('kaptMparea60','kaptMparea85','kaptMparea135','kaptMparea136'))
     parts=None
     if h and m60+m85+m135+m136==h: parts=[('60㎡ 이하',m60),('60~85㎡',m85),('85~135㎡',m135),('135㎡ 초과',m136)]
-    elif h and m135==m136 and m60+m85+m135==h: parts=[('60㎡ 이하',m60),('60~85㎡',m85),('85㎡ 초과',m135)]
+    elif h and m60+m85+m135==h: parts=[('60㎡ 이하',m60),('60~85㎡',m85),('85㎡ 초과',m135)]  # 마지막 구간이 중복·오기된 경우
     if parts and v.get('id') not in NOPZ: o['pz']=' / '.join(f'{k} {n:,}' for k,n in parts if n)
     o['code']=v['code']
     return o
