@@ -24,9 +24,13 @@ a{color:inherit}button{font:inherit;color:inherit}.in{max-width:1180px;margin:au
 
 <style>
 .hd{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.hd .in{display:flex;align-items:center;gap:16px;min-height:64px}
-.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;letter-spacing:-.03em;text-decoration:none;color:var(--teal)}
-.logo svg{width:34px;height:34px}
+.hd .in{display:flex;align-items:center;gap:16px;min-height:76px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--teal)}
+.logo svg{width:48px;height:48px;flex:none}
+.logo .lt{display:flex;flex-direction:column;line-height:1.05}
+.logo .lt b{font-weight:800;font-size:26px;letter-spacing:-.04em}
+.logo .lt small{font-size:11px;font-weight:700;letter-spacing:.22em;color:var(--coral);margin-top:4px}
+@media(max-width:700px){.logo svg{width:38px;height:38px}.logo .lt b{font-size:21px}.logo .lt small{font-size:9px;letter-spacing:.18em}}
 .nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
 .nav button{background:none;border:0;min-height:44px;padding:0 12px;font-weight:600;cursor:pointer;border-radius:8px}
 .nav button:hover{background:var(--soft)}.nav .btn{min-height:40px;padding:0 16px;background:var(--coral);color:#fff;border-radius:999px}.nav .btn:hover{background:var(--coral)}
@@ -34,7 +38,7 @@ a{color:inherit}button{font:inherit;color:inherit}.in{max-width:1180px;margin:au
 .nav .sicon{width:44px;padding:0;display:grid;place-items:center;color:var(--teal)}.nav .sicon svg{width:24px;height:24px}@media(min-width:721px){.nav .sicon{display:none}}
 </style>
 <header class="hd"><div class="in">
-  <a class="logo" href="#" aria-label="강동아파트랩 처음으로"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="17" cy="17" r="13" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M26.5 26.5 37 37" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><rect x="10" y="15" width="4" height="9" fill="#ff5f45"/><rect x="15.5" y="11" width="4" height="13" fill="currentColor"/><rect x="21" y="13" width="4" height="11" fill="currentColor"/><path d="M8 21 14 15.5 18 18.5 26 10" fill="none" stroke="#ff5f45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>강동아파트랩</a>
+  <a class="logo" href="#" aria-label="강동아파트랩 처음으로"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="17" cy="17" r="13" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M26.5 26.5 37 37" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><rect x="10" y="15" width="4" height="9" fill="#ff5f45"/><rect x="15.5" y="11" width="4" height="13" fill="currentColor"/><rect x="21" y="13" width="4" height="11" fill="currentColor"/><path d="M8 21 14 15.5 18 18.5 26 10" fill="none" stroke="#ff5f45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lt"><b>강동아파트랩</b><small>GANGDONG APT LAB</small></span></a>
   <nav class="nav" aria-label="주요 메뉴">
     <button class="t" data-about>연구소 소개</button>
     <button class="t" data-go="today">국민평형 시세</button>
