@@ -58,9 +58,27 @@ def main():
     for kind,r in rows:
         if kind=='trade' and r.get('cdealType')!='O' and r.get('dealYear'): vol[r['dealYear']]+=1
     ys=sorted(vol)
+    # 같은 단지끼리 비교한 시세 흐름(2017=100): 전년·올해 모두 거래된 단지만 골라 단지별 중간값의 변화율을 구하고,
+    # 그 변화율들의 기하평균만큼 지수를 이어 붙인다. 새 단지가 들어와도 값이 튀지 않는다.
+    from math import exp,log
+    def chain(lo_a,hi_a):
+        med=defaultdict(dict)
+        for k,v in out.items():
+            by=defaultdict(list)
+            for x in v:
+                if x[0]=='S' and lo_a<=int(x[2])<=hi_a: by[x[1][:4]].append(x[4])
+            for yy,ps in by.items(): med[k][yy]=median(ps)
+        idx=[];cnt=[];cur=100.0
+        for i,yy in enumerate(ys):
+            if i==0: idx.append(100.0);cnt.append(sum(1 for k in med if yy in med[k]));continue
+            r=[med[k][yy]/med[k][ys[i-1]] for k in med if yy in med[k] and ys[i-1] in med[k]]
+            if len(r)>=3: cur*=exp(sum(map(log,r))/len(r))
+            idx.append(round(cur,1));cnt.append(len(r))
+        return idx,cnt
     market={'years':ys,'vol':[vol[y] for y in ys],
             'p59':[round(median(p59[y])) if p59[y] else None for y in ys],'n59':[len(p59[y]) for y in ys],
             'p84':[round(median(p84[y])) if p84[y] else None for y in ys],'n84':[len(p84[y]) for y in ys]}
+    market['i59'],market['c59']=chain(58,61); market['i84'],market['c84']=chain(83,86)
     (OUT/'data.json').write_text(json.dumps({'asof':asof,'market':market,'apts':out},ensure_ascii=False,separators=(',',':')),'utf-8')
     nm={a['id']:a['name'] for a in APTS}
     log=[f'자료 기준: {asof} 계약분까지',
