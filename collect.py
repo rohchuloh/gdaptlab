@@ -15,6 +15,7 @@ KEEP=('aptSeq','umdNm','aptNm','jibun','buildYear','excluUseAr','floor','dealYea
 RECENT=4   # 신고가 늦게 들어오므로 최근 4개월은 매일 다시 받는다
 RECHECK=6  # 그 전 달은 하루 6개씩 돌아가며 다시 확인한다
 LIMIT=int(os.environ.get('LIMIT','400'))  # 한 번 실행에 받을 최대 개월·종류 수 (못 받은 건 다음 실행이 이어받음)
+BUDGET=int(os.environ.get('BUDGET','1500'))  # 한 번 실행에 쓸 최대 시간(초). 넘으면 받은 데까지 저장하고 끝낸다
 WAITS=[5,20,60,0]
 class Miss(Exception): pass
 
@@ -62,15 +63,18 @@ def main():
             if ym in recent or not f.exists(): todo.append((kind,ym,True))
     old=sorted(((k,y) for y in ms if y not in recent for k in API if (RAW/f'{k}-{y}.json').exists()),key=lambda i:checked.get('-'.join(i),''))
     todo+=[(k,y,False) for k,y in old[:RECHECK]]
-    done=miss=0
+    done=miss=0; t0=time.time()
     for kind,ym,must in todo[:LIMIT]:
-        try: rows=fetch(kind,ym,WAITS if must else [0])
+        if time.time()-t0>BUDGET and ym not in recent:
+            print('정해진 시간이 지나 받은 데까지 저장합니다. 나머지는 다음 실행에서 이어 받습니다.'); break
+        try: rows=fetch(kind,ym,WAITS if ym in recent else [5,0] if must else [0])
         except Miss as x:
             print(f'::warning::{x}'); miss+=1
             if must and ym in recent: sys.exit(1)  # 최근 자료를 못 받으면 다른 컴퓨터가 다시 시도
             continue
         (RAW/f'{kind}-{ym}.json').write_text(json.dumps(rows,ensure_ascii=False,separators=(',',':')),'utf-8')
         checked[f'{kind}-{ym}']=today; done+=1
+        print(f'{kind} {ym} {len(rows)}건',flush=True)
     log.write_text(json.dumps(checked,ensure_ascii=False,indent=0),'utf-8')
     left=sum(1 for ym in ms for k in API if not (RAW/f'{k}-{ym}.json').exists())
     print(f'{done}개 받음, {miss}개 실패, 아직 안 받은 {left}개 (다음 실행에서 이어서 받습니다)')
