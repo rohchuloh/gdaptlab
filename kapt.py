@@ -13,14 +13,14 @@ log=[]
 def key(): return urllib.parse.unquote(os.environ['DATA_KEY'].strip())
 def get(url,params):
     q=urllib.parse.urlencode(dict(params,serviceKey=key(),_type='json'))
-    for t in range(3):
+    for t in range(5):
         try:
             raw=urllib.request.urlopen(url+'?'+q,timeout=40).read().decode('utf-8','replace')
             try: return json.loads(raw)
             except ValueError: return {'_raw':raw[:500]}
         except Exception as x:
             err=f'{type(x).__name__} {getattr(x,"code","")}'
-            time.sleep([3,10,0][t])
+            time.sleep([3,10,20,30,0][t])
     return {'_error':err}
 def body(j):
     b=(j.get('response') or j).get('body') or {}
@@ -38,6 +38,32 @@ def first_ok(urls,params,need):
         log.append(f'{u} {params.get("kaptCode",params.get("sigunguCode",""))} -> {"성공" if ok else str(j)[:200]}')
         if ok: return u,j
     return None,None
+def num(x):
+    try: return int(float(str(x).replace(',','')))
+    except (TypeError,ValueError): return 0
+def summary(v):
+    """사이트 단지 정보 카드에 쓸 값만 뽑는다. 자료끼리 맞지 않는 값은 넣지 않는다"""
+    b,d=v['basic'],v['detail']; o={}
+    h=num(b.get('hoCnt'))
+    if h: o['h']=h
+    if num(b.get('kaptDongCnt')): o['d']=num(b.get('kaptDongCnt'))
+    u=str(b.get('kaptUsedate') or '')
+    if len(u)>=6: o['y']=f'{u[:4]}.{u[4:6]}'
+    c=re.sub(r'\(주\)|주식회사|\s','',b.get('kaptBcompany') or '')
+    if c: o['c']=re.sub(r'[,.]','·',c)
+    if (b.get('codeHeatNm') or '').strip(): o['t']=b['codeHeatNm'].strip()
+    if (b.get('codeHallNm') or '').strip(): o['co']=b['codeHallNm'].strip()
+    pk=num(d.get('kaptdPcnt'))+num(d.get('kaptdPcntu'))
+    if h and pk: o['p']=f'{pk/h:.2f}'.rstrip('0').rstrip('.')
+    line=(d.get('subwayLine') or '').strip(); st=(d.get('subwayStation') or '').strip(); tm=(d.get('kaptdWtimesub') or '').strip()
+    if line:
+        st=', '.join(x.strip()+('' if x.strip().endswith('역') else '역') for x in st.split(',') if x.strip() and '지하철' not in x)
+        o['tr']=' '.join(x for x in (line,st,('도보 '+tm.replace('이내',' 이내')) if tm else '') if x)
+    m60,m85,m135,m136=(num(b.get(k)) for k in ('kaptMparea60','kaptMparea85','kaptMparea135','kaptMparea136'))
+    if h and m60+m85 and (m60+m85+m135+m136==h or (m135==m136 and m60+m85+m136==h)):
+        o['pz']=f'60㎡ 이하 {m60:,} / 60~85㎡ {m85:,} / 85㎡ 초과 {h-m60-m85:,}'
+    o['code']=v['code']
+    return o
 clean=lambda x:re.sub(r'[\s()\-·]','',x or '')
 def main():
     RAW.mkdir(parents=True,exist_ok=True)
@@ -49,7 +75,7 @@ def main():
     pick={}
     for a in APTS:
         c=[r for r in lst if dong(r)==a['dong'] and all(w in clean(r.get('kaptName')) for w in a['kapt'])]
-        if a['id']=='cheonhosamsung' or a['id']=='samsung': c=[r for r in c if '삼성' in clean(r.get('kaptName'))]
+        c=[r for r in c if '임대' not in clean(r.get('kaptName'))]  # 같은 단지의 임대동은 따로 등록돼 있어 뺀다
         log.append(f"{a['name']}: {[(r.get('kaptCode'),r.get('kaptName')) for r in c]}")
         if len(c)==1: pick[a['id']]=c[0]['kaptCode']
     info={}
@@ -62,7 +88,7 @@ def main():
         (RAW/f"{a['id']}.json").write_text(json.dumps({'code':code,'basic':b,'detail':d},ensure_ascii=False,indent=0),'utf-8')
         info[a['id']]={'code':code,'basic':b,'detail':d}
         time.sleep(0.3)
-    (OUT/'info.json').write_text(json.dumps(info,ensure_ascii=False,separators=(',',':')),'utf-8')
+    (OUT/'info.json').write_text(json.dumps({k:summary(v) for k,v in info.items()},ensure_ascii=False,separators=(',',':')),'utf-8')
     log.append(f'정보를 받은 단지 {len(info)}개: {list(info)}')
     if info: k=next(iter(info.values())); log.append(f"기본 항목: {sorted(k['basic'])}\n상세 항목: {sorted(k['detail'])}")
     (RAW/'_log.txt').write_text('\n'.join(log),'utf-8'); print('\n'.join(log))

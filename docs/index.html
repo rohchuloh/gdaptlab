@@ -532,12 +532,17 @@ ipark:{h:1142,y:'2011.12',c:'현대산업개발',t:'지역난방',p:'1.8',tr:'5�
 gracium:{h:4932,d:53,y:'2019.09',c:'대우건설·현대건설·SK건설',t:'지역난방',co:'계단식',p:'1.4',tr:'5호선 상일동역 도보 6분',pz:'60㎡ 이하 1,964 / 60~85㎡ 2,598 / 85㎡ 초과 370'},
 solvenue:{h:1900,d:13,y:'2019.06',c:'삼성물산',t:'개별난방',co:'계단식',p:'1.2',tr:'5호선 명일역 도보 2분',pz:'49㎡ 307 / 59㎡ 1,136 / 78㎡ 252 / 84㎡ 193 / 103㎡ 12'},
 arteon:{h:4066,d:41,y:'2020.02',c:'현대건설·대림산업',p:'1.59',tr:'5호선 상일동역 인접'}};
+// 공동주택관리정보시스템(K-apt) 공식 자료가 있으면 그 값으로 바꾼다. 교통·평형 구성은 더 자세한 기존 설명을 우선한다
+const KAPT={};
+fetch('info.json').then(r=>r.ok?r.json():{}).then(j=>{for(const [id,v] of Object.entries(j||{})){const o=INFO[id]=INFO[id]||{};
+  for(const k of ['h','d','y','c','t','co','p'])if(v[k])o[k]=v[k];for(const k of ['tr','pz'])if(v[k]&&!o[k])o[k]=v[k];KAPT[id]=1}
+  if(location.hash)route()}).catch(()=>{});
 function infoHTML(id){const f=INFO[id]||{},yr=new Date().getFullYear(),na='<i>확인 중</i>';let miss=0;const v=x=>x||(miss++,na);
   const it=[['세대수 · 동수',f.h?f.h.toLocaleString()+'세대'+(f.d?` · ${f.d}개동`:''):v()],
     ['입주',f.y?f.y.replace('.','년 ')+(f.y.includes('.')?'월':'년')+` (${yr-+f.y.slice(0,4)+1}년차)`:v()],
     ['시공사',v(f.c)],['평형 구성 (세대)',v(f.pz)],['주차',f.p?'세대당 '+f.p+'대':v()],['교통',v(f.tr)],
     ['난방 · 복도',(f.t||f.co)?[f.t,f.co].filter(Boolean).join(' · '):v()]];
-  return it.map(([k,x])=>`<span><b>${k}</b>${x}</span>`).join('')+`<small>공개된 단지 정보 기준${miss?' · 확인 중인 항목은 공식 자료(K-apt) 연결 후 채워집니다':''}.</small>`}
+  return it.map(([k,x])=>`<span><b>${k}</b>${x}</span>`).join('')+`<small>${KAPT[id]?'공동주택관리정보시스템(K-apt) 기준':'공개된 단지 정보 기준'}${miss?' · 확인 중인 항목은 확인되는 대로 채웁니다':''}.</small>`}
 function apt(id){
   const a=A.find(x=>x.id===id);if(!a)return route('');
   $('home').hidden=true;$('about').hidden=true;$('form').hidden=true;$('apt').hidden=false;$('band').hidden=true;scrollTo(0,0);
