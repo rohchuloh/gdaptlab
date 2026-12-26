@@ -27,10 +27,10 @@ a{color:inherit}button{font:inherit;color:inherit}.in{max-width:1180px;margin:au
 .hd .in{display:flex;align-items:center;gap:16px;min-height:76px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--teal)}
 .logo svg{width:48px;height:48px;flex:none}
-.logo .lt{display:flex;flex-direction:column;line-height:1.05}
+.logo .lt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.05}
 .logo .lt b{font-weight:800;font-size:26px;letter-spacing:-.04em}
-.logo .lt small{font-size:11px;font-weight:700;letter-spacing:.22em;color:var(--coral);margin-top:4px}
-@media(max-width:700px){.logo svg{width:38px;height:38px}.logo .lt b{font-size:21px}.logo .lt small{font-size:9px;letter-spacing:.18em}}
+.logo .lt small{font-size:11px;font-weight:700;letter-spacing:0;color:var(--coral);margin-top:4px;white-space:nowrap;display:block}
+@media(max-width:700px){.logo svg{width:38px;height:38px}.logo .lt b{font-size:21px}.logo .lt small{font-size:9px}}
 .nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
 .nav button{background:none;border:0;min-height:44px;padding:0 12px;font-weight:600;cursor:pointer;border-radius:8px}
 .nav button:hover{background:var(--soft)}.nav .btn{min-height:40px;padding:0 16px;background:var(--coral);color:#fff;border-radius:999px}.nav .btn:hover{background:var(--coral)}
@@ -382,6 +382,11 @@ fetch('trend.json').then(r=>r.ok?r.json():null).then(t=>{if(!t)return;
   const m=t.month.split('-');document.querySelector('#trend .tbadge').textContent=`${m[0]}년 ${+m[1]}월`;
   document.querySelector('#trend .note').textContent='출처: 네이버 검색광고 키워드 도구, 최근 한 달 PC·모바일 검색수. 검색량이 적은 키워드는 급상승 순위에서 제외합니다.';
 }).catch(()=>{});
+// 영어 이름을 한글 이름 폭에 정확히 맞춘다
+function fitLogo(){const b=document.querySelector('.logo .lt b'),m=document.querySelector('.logo .lt small');if(!b||!m)return;
+  m.style.letterSpacing='0px';const t=m.textContent.length,gap=(b.getBoundingClientRect().width-m.getBoundingClientRect().width)/(t-1);
+  m.style.letterSpacing=gap+'px';m.style.marginRight=(-gap)+'px'}
+fitLogo();addEventListener('resize',fitLogo);document.fonts&&document.fonts.ready.then(fitLogo);
 const DONGS=['성내동','천호동','둔촌동','암사동','고덕동','명일동','상일동'];
 const TN={S:'매매',J:'전세',M:'월세'};
 let D={},st={t:'S',u:'q',a:null,r:'5'};
