@@ -6,9 +6,9 @@ https://apis.data.go.kr/1613000/AptListService4/getSigunguAptList4 11740 -> 성�
 성내삼성: [('A13403101', '성내삼성')]
 성내올림픽파크한양수자인: [('A10027354', '올림픽파크한양수자인')]
 래미안강동팰리스: [('A10026852', '래미안강동팰리스')]
-천호태영: [('A13402002', '천호태영'), ('A13402304', '천호태영임대')]
-천호삼성: [('A13402305', '천호삼성아파트'), ('A13472201', '천호삼성임대')]
-강동밀레니얼중흥S클래스: []
+천호태영: [('A13402002', '천호태영')]
+천호삼성: [('A13402305', '천호삼성아파트')]
+강동밀레니얼중흥S클래스: [('A10022202', '강동중흥S-클래스')]
 더샵강동센트럴시티: [('A10020336', '더샵강동센트럴시티')]
 올림픽파크포레온: [('A10021122', '올림픽파크포레온')]
 프라이어팰리스: [('A13405003', '프라이어팰리스')]
@@ -31,15 +31,18 @@ https://apis.data.go.kr/1613000/AptBasisInfoServiceV6/getAphusBassInfoV6 A100273
 https://apis.data.go.kr/1613000/AptBasisInfoServiceV6/getAphusDtlInfoV6 A10027354 -> 성공
 https://apis.data.go.kr/1613000/AptBasisInfoServiceV6/getAphusBassInfoV6 A10026852 -> 성공
 https://apis.data.go.kr/1613000/AptBasisInfoServiceV6/getAphusDtlInfoV6 A10026852 -> 성공
+https://apis.data.go.kr/1613000/AptBasisInfoServiceV6/getAphusBassInfoV6 A13402002 -> 성공
+https://apis.data.go.kr/1613000/AptBasisInfoServiceV6/getAphusDtlInfoV6 A13402002 -> 성공
+https://apis.data.go.kr/1613000/AptBasisInfoServiceV6/getAphusBassInfoV6 A13402305 -> 성공
+https://apis.data.go.kr/1613000/AptBasisInfoServiceV6/getAphusDtlInfoV6 A13402305 -> 성공
+https://apis.data.go.kr/1613000/AptBasisInfoServiceV6/getAphusBassInfoV6 A10022202 -> 성공
+https://apis.data.go.kr/1613000/AptBasisInfoServiceV6/getAphusDtlInfoV6 A10022202 -> 성공
 https://apis.data.go.kr/1613000/AptBasisInfoServiceV6/getAphusBassInfoV6 A10020336 -> 성공
 https://apis.data.go.kr/1613000/AptBasisInfoServiceV6/getAphusDtlInfoV6 A10020336 -> 성공
 https://apis.data.go.kr/1613000/AptBasisInfoServiceV6/getAphusBassInfoV6 A10021122 -> 성공
 https://apis.data.go.kr/1613000/AptBasisInfoServiceV6/getAphusDtlInfoV6 A10021122 -> 성공
 https://apis.data.go.kr/1613000/AptBasisInfoServiceV6/getAphusBassInfoV6 A13405003 -> 성공
-https://apis.data.go.kr/1613000/AptBasisInfoServiceV6/getAphusDtlInfoV6 A13405003 -> {'_error': 'RemoteDisconnected '}
-https://apis.data.go.kr/1613000/AptBasisInfoServiceV5/getAphusDtlInfoV5 A13405003 -> {'_error': 'RemoteDisconnected '}
-https://apis.data.go.kr/1613000/AptBasisInfoServiceV4/getAphusDtlInfoV4 A13405003 -> {'_error': 'RemoteDisconnected '}
-https://apis.data.go.kr/1613000/AptBasisInfoServiceV3/getAphusDtlInfoV3 A13405003 -> {'_error': 'RemoteDisconnected '}
+https://apis.data.go.kr/1613000/AptBasisInfoServiceV6/getAphusDtlInfoV6 A13405003 -> 성공
 https://apis.data.go.kr/1613000/AptBasisInfoServiceV6/getAphusBassInfoV6 A13485302 -> 성공
 https://apis.data.go.kr/1613000/AptBasisInfoServiceV6/getAphusDtlInfoV6 A13485302 -> 성공
 https://apis.data.go.kr/1613000/AptBasisInfoServiceV6/getAphusBassInfoV6 A13405201 -> 성공
@@ -54,6 +57,6 @@ https://apis.data.go.kr/1613000/AptBasisInfoServiceV6/getAphusBassInfoV6 A100254
 https://apis.data.go.kr/1613000/AptBasisInfoServiceV6/getAphusDtlInfoV6 A10025415 -> 성공
 https://apis.data.go.kr/1613000/AptBasisInfoServiceV6/getAphusBassInfoV6 A10025010 -> 성공
 https://apis.data.go.kr/1613000/AptBasisInfoServiceV6/getAphusDtlInfoV6 A10025010 -> 성공
-정보를 받은 단지 16개: ['kolon', 'epyeon1', 'epyeon2', 'samsung', 'hanyang', 'palace', 'centralcity', 'foreon', 'prior', 'lottecastle', 'sunsa', 'hillstate', 'ipark', 'gracium', 'solvenue', 'arteon']
+정보를 받은 단지 19개: ['kolon', 'epyeon1', 'epyeon2', 'samsung', 'hanyang', 'palace', 'taeyoung', 'cheonhosamsung', 'millennial', 'centralcity', 'foreon', 'prior', 'lottecastle', 'sunsa', 'hillstate', 'ipark', 'gracium', 'solvenue', 'arteon']
 기본 항목: ['bjdCode', 'codeAptNm', 'codeHallNm', 'codeHeatNm', 'codeMgrNm', 'codeSaleNm', 'doroJuso', 'hoCnt', 'kaptAcompany', 'kaptAddr', 'kaptBaseFloor', 'kaptBcompany', 'kaptCode', 'kaptDongCnt', 'kaptFax', 'kaptMarea', 'kaptMparea135', 'kaptMparea136', 'kaptMparea60', 'kaptMparea85', 'kaptName', 'kaptTarea', 'kaptTel', 'kaptTopFloor', 'kaptUrl', 'kaptUsedate', 'kaptdEcntp', 'kaptdaCnt', 'ktownFlrNo', 'privArea', 'zipcode']
 상세 항목: ['airMatCount', 'codeClean', 'codeDisinf', 'codeEcon', 'codeElev', 'codeEmgr', 'codeFalarm', 'codeGarbage', 'codeMgr', 'codeNet', 'codeSec', 'codeStr', 'codeWsupply', 'convenientFacility', 'desBreakout', 'disposalType', 'educationFacility', 'entranceNum', 'evacZone', 'gableRoof', 'groundElChargerCnt', 'insLoc', 'kaptCcompany', 'kaptCode', 'kaptMgrCnt', 'kaptName', 'kaptdCccnt', 'kaptdClcnt', 'kaptdDcnt', 'kaptdEcapa', 'kaptdEcnt', 'kaptdPcnt', 'kaptdPcntu', 'kaptdScnt', 'kaptdSecCom', 'kaptdWtimebus', 'kaptdWtimesub', 'lightPartition', 'roofAutoDoor', 'roofEvacAvail', 'subwayLine', 'subwayStation', 'undergroundElChargerCnt', 'unitEvacSpace', 'useYn', 'welfareFacility']
