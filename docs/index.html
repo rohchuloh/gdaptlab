@@ -304,6 +304,9 @@ td .na{color:var(--sub);font-weight:400}
 <main id="form" hidden>
   <section class="ah"><div class="in"><button class="back" data-home>← 처음으로</button><h1 id="fTitle"></h1><p id="fSub"></p></div></section>
   <section class="sec"><div class="in">
+    <form name="request" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input name="신청종류"><input name="단지"><input name="전용면적"><input name="거래유형"><input name="희망가격_예산"><input name="입주시기"><input name="동호수"><input name="현재상태"><input name="성함"><input name="연락처"><input name="소유자통신사"><textarea name="남기실말씀"></textarea><input name="bot-field">
+    </form>
     <form class="fm" id="fm" novalidate>
       <div class="row">
         <div><label for="fApt" id="fAptL">단지</label><select id="fApt"></select></div>
@@ -332,7 +335,7 @@ td .na{color:var(--sub);font-weight:400}
       <p class="note" id="fErr" role="alert"></p>
       <div><button class="btn" type="submit" id="fBtn">신청하기</button></div>
     </form>
-    <div class="done" id="fDone" hidden><h2>시안에서는 전송되지 않습니다</h2><p style="margin-top:10px">실제 사이트에서는 이 신청이 연구소장에게 메일로 바로 전달되고, 확인 후 전화드립니다. 급하시면 02-554-7114로 연락 주세요.</p><button class="btn o" style="margin-top:18px" data-home>처음으로</button></div>
+    <div class="done" id="fDone" hidden><h2 id="fDoneH">신청이 접수되었습니다</h2><p style="margin-top:10px" id="fDoneP">연구소장이 확인 후 남겨 주신 연락처로 전화드립니다. 급하시면 02-554-7114로 연락 주세요.</p><button class="btn o" style="margin-top:18px" data-home>처음으로</button></div>
   </div></section>
 </main>
 
@@ -587,7 +590,18 @@ function form(kind){
 $('fm').addEventListener('submit',e=>{e.preventDefault();
   const miss=[!$('fName').value.trim()&&'성함',!/\d{9,}/.test($('fTel').value.replace(/\D/g,''))&&'연락처',fKind==='sell'&&!document.querySelector('[name=carrier]:checked')&&'소유자 통신사',!$('fAgree').checked&&'개인정보 동의'].filter(Boolean);
   if(miss.length){$('fErr').textContent=miss.join(', ')+'을(를) 확인해 주세요.';return}
-  $('fm').reset();$('fm').hidden=true;$('fDone').hidden=false;scrollTo(0,0);
+  const demo=/claudeusercontent|claude\.ai|localhost/.test(location.host);
+  const done=(h,p)=>{if(h){$('fDoneH').textContent=h;$('fDoneP').textContent=p}$('fm').reset();$('fm').hidden=true;$('fDone').hidden=false;scrollTo(0,0)};
+  if(demo)return done('시안에서는 전송되지 않습니다','실제 사이트에서는 이 신청이 연구소장에게 메일로 바로 전달되고, 확인 후 전화드립니다.');
+  const kinds=['kS','kJ','kM'].filter(i=>$(i).checked).map(i=>$(i).value).join(', ');
+  const f={'form-name':'request','신청종류':fKind==='sell'?'매물 내놓기':'매수 희망','단지':$('fApt').value,'전용면적':$('fArea').value,'거래유형':kinds,
+    '희망가격_예산':$('fPrice').value,'입주시기':$('fWhen').value,'동호수':fKind==='sell'?$('fDong').value:'','현재상태':fKind==='sell'?$('fState').value:'',
+    '성함':$('fName').value.trim(),'연락처':$('fTel').value.trim(),'소유자통신사':fKind==='sell'?(document.querySelector('[name=carrier]:checked')||{}).value||'':'','남기실말씀':$('fMemo').value};
+  $('fBtn').disabled=true;$('fErr').textContent='보내는 중입니다…';
+  fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(f).toString()})
+    .then(r=>{if(!r.ok)throw 0;$('fErr').textContent='';done()})
+    .catch(()=>{$('fErr').textContent='전송하지 못했습니다. 잠시 후 다시 시도하시거나 02-554-7114로 전화 주세요.'})
+    .finally(()=>{$('fBtn').disabled=false});
 });
 const AL={kolon:'코오롱',epyeon1:'e편한 e-편한 이편한',epyeon2:'e편한 e-편한 이편한',samsung:'삼성',hanyang:'한양 수자인 올림픽파크',palace:'래미안 팰리스',taeyoung:'태영',cheonhosamsung:'삼성',millennial:'중흥 밀레니얼 s클래스',centralcity:'더샵 센트럴',foreon:'포레온 둔촌주공 올파포',prior:'프라이어',lottecastle:'롯데캐슬 롯데',sunsa:'선사 현대',hillstate:'래미안 힐스테이트 고래힐',ipark:'아이파크',gracium:'그라시움',solvenue:'솔베뉴 래미안',arteon:'아르테온'};
 let sDong='';
