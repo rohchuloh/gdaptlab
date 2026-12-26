@@ -59,9 +59,15 @@ def summary(v):
     if line:
         st=', '.join(x.strip()+('' if x.strip().endswith('역') else '역') for x in st.split(',') if x.strip() and '지하철' not in x)
         o['tr']=' '.join(x for x in (line,st,('도보 '+tm.replace('이내',' 이내')) if tm else '') if x)
-    # 면적별 세대수(kaptMparea)는 관리비 부과면적 기준이라 전용면적과 달라 평형 구성에는 쓰지 않는다
+    # 전용면적 구간별 세대수. 네 구간 합이 세대수와 맞거나, 마지막 두 구간이 같은 숫자로 중복 기록된 경우만 쓴다
+    m60,m85,m135,m136=(num(b.get(k)) for k in ('kaptMparea60','kaptMparea85','kaptMparea135','kaptMparea136'))
+    parts=None
+    if h and m60+m85+m135+m136==h: parts=[('60㎡ 이하',m60),('60~85㎡',m85),('85~135㎡',m135),('135㎡ 초과',m136)]
+    elif h and m135==m136 and m60+m85+m135==h: parts=[('60㎡ 이하',m60),('60~85㎡',m85),('85㎡ 초과',m135)]
+    if parts and v.get('id') not in NOPZ: o['pz']=' / '.join(f'{k} {n:,}' for k,n in parts if n)
     o['code']=v['code']
     return o
+NOPZ={'millennial'}  # 실거래 면적과 맞지 않아 확인이 필요한 단지
 clean=lambda x:re.sub(r'[\s()\-·]','',x or '')
 def main():
     RAW.mkdir(parents=True,exist_ok=True)
@@ -84,7 +90,7 @@ def main():
         ud,jd=first_ok(DTL,{'kaptCode':code},lambda j:bool(body(j).get('item')))
         b=(body(jb).get('item') if jb else None) or {}; d=(body(jd).get('item') if jd else None) or {}
         (RAW/f"{a['id']}.json").write_text(json.dumps({'code':code,'basic':b,'detail':d},ensure_ascii=False,indent=0),'utf-8')
-        info[a['id']]={'code':code,'basic':b,'detail':d}
+        info[a['id']]={'id':a['id'],'code':code,'basic':b,'detail':d}
         time.sleep(0.3)
     (OUT/'info.json').write_text(json.dumps({k:summary(v) for k,v in info.items()},ensure_ascii=False,separators=(',',':')),'utf-8')
     log.append(f'정보를 받은 단지 {len(info)}개: {list(info)}')
