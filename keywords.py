@@ -37,14 +37,21 @@ def collect():
         for r in call(hints[i:i+5]):
             k=r['relKeyword'].replace(' ','')
             pc,mo=cnt(r['monthlyPcQcCnt']),cnt(r['monthlyMobileQcCnt'])
-            if k in seeds or (any(w in k for w in CFG['남길단어']) and not any(w in k for w in CFG['뺄단어'])):
-                got[k]={'pc':pc,'mo':mo,'n':pc+mo,'g':group(k,seeds)}
+            got[k]={'pc':pc,'mo':mo,'n':pc+mo,'seed':k in seeds}
         time.sleep(0.5)
     return got
 
+def keep(d):
+    """강동과 관련된 키워드만 남기고 묶음을 붙인다"""
+    seeds={x:g for g in GROUPS for x in CFG[g]}; out={}
+    for k,v in d.items():
+        if k in seeds or (any(w in k for w in CFG['남길단어']) and not any(w in k for w in CFG['뺄단어'])):
+            out[k]=dict(v,g=group(k,seeds))
+    return out
+
 def trend(month):
-    files=sorted(KW.glob('*.json')); cur=json.loads((KW/f'{month}.json').read_text('utf-8'))['keywords']
-    prev=json.loads(files[-2].read_text('utf-8'))['keywords'] if len(files)>=2 and files[-1].stem==month else None
+    files=sorted(KW.glob('*.json')); cur=keep(json.loads((KW/f'{month}.json').read_text('utf-8'))['keywords'])
+    prev=keep(json.loads(files[-2].read_text('utf-8'))['keywords']) if len(files)>=2 and files[-1].stem==month else None
     rank=sorted(cur.items(),key=lambda x:-x[1]['n'])
     rise=[]
     if prev:
