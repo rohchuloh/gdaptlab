@@ -27,7 +27,7 @@ def group(k,seeds):
     if any(w in k for w in ('매매','전세','월세','시세','급매','실거래','분양','청약','경매')): return '거래'
     if any(w in k for w in ('재건축','재개발','호선','GTX','역세권','학군','비즈밸리','개발')): return '이슈'
     if any(k.startswith(d) for d in ('성내','천호','둔촌','암사','고덕동','명일','상일','길동')) and k.endswith(('동','아파트','동아파트')): return '동네'
-    if k.startswith('강동') and len(k)<=8: return '지역'
+    if k.startswith('강동구') and not any(w in k for w in ('자이','캐슬','클래스','팰리스','푸르지오','힐스','아이파크','래미안')): return '지역'
     return '단지'
 
 def collect():
