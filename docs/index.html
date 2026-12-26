@@ -370,9 +370,9 @@ function trend(){const sz=[0,16,20,26,34,46];
   document.getElementById('rankL').innerHTML=KW.slice(0,5).map(([k],i)=>`<li><b>${i+1}</b>${k}</li>`).join('');}
 trend();
 fetch('trend.json').then(r=>r.ok?r.json():null).then(t=>{if(!t)return;
-  const G=t.cloud.map(x=>x[1]),mx=Math.max(...G),mn=Math.min(...G),lv=n=>mx===mn?3:1+Math.round((n-mn)/(mx-mn)*4);
+  const R={};t.cloud.forEach(([k],i)=>R[k]=i),lv=k=>{const i=R[k];return i<1?5:i<3?4:i<8?3:i<16?2:1};
   const ord=[];t.cloud.forEach((x,i)=>i%2?ord.push(x):ord.unshift(x));const sz=[0,16,20,26,34,46];
-  document.getElementById('cloud').innerHTML=ord.map(([k,n])=>{const w=lv(n);return `<span class="${w>=5?'h':w<=1?'l':''}" style="font-size:${sz[w]}px" title="월간 검색 ${n.toLocaleString()}회">${k}</span>`}).join('');
+  document.getElementById('cloud').innerHTML=ord.map(([k,n])=>{const w=lv(k);return `<span class="${w>=5?'h':w<=1?'l':''}" style="font-size:${sz[w]}px" title="월간 검색 ${n.toLocaleString()}회">${k}</span>`}).join('');
   document.getElementById('riseL').innerHTML=t.rise.length?t.rise.map(([k,p],i)=>`<li><b>${i+1}</b>${k}<em class="up">▲ ${p}%</em></li>`).join(''):`<li class="na" style="font-size:14px;color:var(--sub);font-weight:500">${t.hasPrev?'지난달보다 크게 늘어난 키워드가 없습니다.':'두 달치 자료가 쌓이는 다음 달부터 표시됩니다.'}</li>`;
   document.getElementById('rankL').innerHTML=t.top.map(([k],i)=>`<li><b>${i+1}</b>${k}</li>`).join('');
   const m=t.month.split('-');document.querySelector('#trend .tbadge').textContent=`${m[0]}년 ${+m[1]}월`;
