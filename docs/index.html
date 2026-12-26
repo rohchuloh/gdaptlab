@@ -419,7 +419,9 @@ function trend(){const sz=[0,16,20,26,34,46];
   document.getElementById('riseL').innerHTML=rise.map((k,i)=>`<li><b>${i+1}</b>${k}<em class="up">▲ ○○%</em></li>`).join('');
   document.getElementById('rankL').innerHTML=KW.slice(0,5).map(([k],i)=>`<li><b>${i+1}</b>${k}</li>`).join('');}
 trend();
-fetch('trend.json').then(r=>r.ok?r.json():null).then(t=>{if(!t)return;
+const SRC='https://raw.githubusercontent.com/rohchuloh/gdaptlab/main/docs/';
+const getJSON=(n,d)=>fetch(SRC+n,{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).catch(()=>fetch(n).then(r=>r.ok?r.json():d)).catch(()=>d);
+getJSON('trend.json',null).then(t=>{if(!t)return;
   const R={};t.cloud.forEach(([k],i)=>R[k]=i),lv=k=>{const i=R[k];return i<1?5:i<3?4:i<8?3:i<16?2:1};
   const ord=[];t.cloud.forEach((x,i)=>i%2?ord.push(x):ord.unshift(x));const sz=[0,16,20,26,34,46];
   document.getElementById('cloud').innerHTML=ord.map(([k,n])=>{const w=lv(k);return `<span class="${w>=5?'h':w<=1?'l':''}" style="font-size:${sz[w]}px" title="월간 검색 ${n.toLocaleString()}회">${k}</span>`}).join('');
@@ -437,7 +439,7 @@ fitLogo();addEventListener('resize',fitLogo);document.fonts&&document.fonts.read
 let V=[];
 const ytid=u=>(u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/)||[])[1];
 const vcard=v=>{const id=ytid(v.url),a=A.find(x=>x.id===v.apt);return `<a class="vid" href="${v.url}" target="_blank" rel="noopener"><div class="ph">${id?`<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy">`:''}<i>▶</i></div><p>${v.title||((a?a.n:'')+' 시황브리핑')}<small>${(v.date||'').replace(/-/g,'.')}</small></p></a>`};
-fetch('videos.json').then(r=>r.ok?r.json():[]).then(j=>{V=(j||[]).filter(v=>v.url).sort((x,y)=>(y.date||'').localeCompare(x.date||''));
+getJSON('videos.json',[]).then(j=>{V=(j||[]).filter(v=>v.url).sort((x,y)=>(y.date||'').localeCompare(x.date||''));
   if(!V.length)return;$('videos').hidden=false;$('navVid').hidden=false;$('vidList').innerHTML=V.slice(0,3).map(vcard).join('');if(cur)route()}).catch(()=>{});
 const DONGS=['성내동','천호동','둔촌동','암사동','고덕동','명일동','상일동'];
 const TN={S:'매매',J:'전세',M:'월세'};
@@ -547,7 +549,7 @@ solvenue:{h:1900,d:13,y:'2019.06',c:'삼성물산',t:'개별난방',co:'계단�
 arteon:{h:4066,d:41,y:'2020.02',c:'현대건설·대림산업',p:'1.59',tr:'5호선 상일동역 인접'}};
 // 공동주택관리정보시스템(K-apt) 공식 자료가 있으면 그 값으로 바꾼다. 교통·평형 구성은 더 자세한 기존 설명을 우선한다
 const KAPT={};
-fetch('info.json').then(r=>r.ok?r.json():{}).then(j=>{for(const [id,v] of Object.entries(j||{})){const o=INFO[id]=INFO[id]||{};
+getJSON('info.json',{}).then(j=>{for(const [id,v] of Object.entries(j||{})){const o=INFO[id]=INFO[id]||{};
   for(const k of ['h','d','y','c','t','co','p'])if(v[k])o[k]=v[k];for(const k of ['tr','pz'])if(v[k]&&!o[k])o[k]=v[k];KAPT[id]=1}
   if(location.hash)route()}).catch(()=>{});
 function infoHTML(id){const f=INFO[id]||{},yr=new Date().getFullYear(),na='<i>확인 중</i>';let miss=0;const v=x=>x||(miss++,na);
@@ -665,7 +667,7 @@ document.addEventListener('click',e=>{
 });
 addEventListener('hashchange',()=>route());
 $('heroCard').addEventListener('pointerenter',()=>heroHold=true);$('heroCard').addEventListener('pointerleave',()=>heroHold=false);
-fetch('data.json').then(r=>r.json()).then(j=>{D=j.apts||j;A.forEach(a=>a.k=(D[a.id]||[]).length?a.id:null);route()});
+getJSON('data.json',{}).then(j=>{D=j.apts||j;A.forEach(a=>a.k=(D[a.id]||[]).length?a.id:null);route()});
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>

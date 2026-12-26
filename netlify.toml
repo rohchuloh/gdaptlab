@@ -1,3 +1,6 @@
 [build]
   publish = "docs"
   command = ""
+  # 매일 바뀌는 자료(data, trend, info, videos)만 바뀐 경우에는 Netlify를 다시 올리지 않는다.
+  # 자료는 사이트가 GitHub에서 바로 읽으므로 그대로 최신으로 보인다. (배포 1번 = 15크레딧 절약)
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- docs/index.html docs/favicon.svg docs/og.png docs/director.jpg docs/robots.txt docs/sitemap.xml netlify.toml"
