@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>강동아파트랩</title>
+<meta name="claude:search" content="강동구 대표 아파트 19개 단지의 국토교통부 실거래가를 단지별로 보여 주는 시세 정보 사이트 시안입니다. 단지를 골라 매매·전세·월세 시세 그래프를 월·분기·연도 단위로 보고, 매물 내놓기나 매수 희망을 신청할 수 있습니다. 청록색과 코랄 포인트의 깔끔한 부동산 데이터 사이트 형태입니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1718);--soft:light-dark(#eaf5f3,#122627);--ink:light-dark(#10292b,#e4f0ef);--sub:light-dark(#4d6567,#9db5b4);--line:light-dark(#d3e4e1,#24403f);--teal:#0f6e6a;--deep:light-dark(#0a4744,#071f1f);--coral:#ff5f45;--card:light-dark(#fff,#102223)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:clip}
+h1,h2,h3,p{margin:0}h2{font-size:clamp(24px,3.4vw,32px);line-height:1.2;letter-spacing:-.02em}
+a{color:inherit}button{font:inherit;color:inherit}.in{max-width:1180px;margin:auto;padding-inline:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;border:0;font-weight:700;text-decoration:none;cursor:pointer;background:var(--coral);color:#fff}
+.btn.o{background:none;border:1.5px solid currentColor;color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}.scroll{overflow-x:auto}
+.note{font-size:13px;color:var(--sub)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hd{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.hd .in{display:flex;align-items:center;gap:16px;min-height:64px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;letter-spacing:-.03em;text-decoration:none;color:var(--teal)}
+.logo svg{width:34px;height:34px}
+.nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.nav button{background:none;border:0;min-height:44px;padding:0 12px;font-weight:600;cursor:pointer;border-radius:8px}
+.nav button:hover{background:var(--soft)}.nav .btn{min-height:40px;padding:0 16px;background:var(--coral);color:#fff;border-radius:999px}.nav .btn:hover{background:var(--coral)}
+@media(max-width:720px){.nav .t{display:none}}
+.nav .sicon{width:44px;padding:0;display:grid;place-items:center;color:var(--teal)}.nav .sicon svg{width:24px;height:24px}@media(min-width:721px){.nav .sicon{display:none}}
+</style>
+<header class="hd"><div class="in">
+  <a class="logo" href="#" aria-label="강동아파트랩 처음으로"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="17" cy="17" r="13" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M26.5 26.5 37 37" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><rect x="10" y="15" width="4" height="9" fill="#ff5f45"/><rect x="15.5" y="11" width="4" height="13" fill="currentColor"/><rect x="21" y="13" width="4" height="11" fill="currentColor"/><path d="M8 21 14 15.5 18 18.5 26 10" fill="none" stroke="#ff5f45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>강동아파트랩</a>
+  <nav class="nav" aria-label="주요 메뉴">
+    <button class="t" data-about>연구소 소개</button>
+    <button class="t" data-go="today">국민평형 시세</button>
+    <button class="t" data-go="trend">관심 키워드</button>
+    <button class="t" data-search>단지 찾기</button>
+    <button class="t" data-go="videos">시황브리핑</button>
+    <button class="sicon" data-search aria-label="단지 찾기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    <button class="btn" data-form="sell">매물 내놓기</button>
+  </nav>
+</div></header>
+
+<main id="home">
+<style>
+.hero{background:var(--deep);color:#fff}
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center;padding-block:56px}
+.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.08;letter-spacing:-.035em}
+.hero p{color:#bfe0dc;margin:18px 0 28px;max-width:30em}
+.hero .bs{display:flex;gap:10px;flex-wrap:wrap}
+.chartcard{background:var(--card);color:var(--ink);border-radius:20px;padding:20px 20px 8px}
+.chartcard h3{font-size:15px}.chartcard h3 .lnk{font-size:15px}
+.hdots{display:flex;align-items:center;justify-content:center;gap:4px;padding:4px 0 10px}#heroDots{display:flex;gap:2px}
+#heroDots button{width:28px;height:28px;border:0;background:none;cursor:pointer;position:relative}#heroDots button::after{content:'';position:absolute;inset:10px;border-radius:50%;background:var(--line)}#heroDots button[aria-current=true]::after{background:var(--coral)}
+.hnav{width:36px;height:36px;border:0;background:var(--soft);border-radius:50%;cursor:pointer;font-size:20px;line-height:1}.chartcard .big{font-size:34px;font-weight:800;letter-spacing:-.03em;color:var(--teal);line-height:1.2}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr);padding-block:40px}}
+</style>
+<section class="hero"><div class="in">
+  <div>
+    <h1>데이터로 증명하는<br>강동의 가치</h1>
+    <p>강동구 대표 19개 단지의 실거래를 국토교통부 자료로 매일 갱신합니다. 우리 단지 시세를 확인하고, 내놓을 때는 바로 상담하세요.</p>
+    <div class="bs"><button class="btn" data-search>우리 단지 시세 보기</button><button class="btn o" data-form="sell">매물 내놓기</button></div>
+  </div>
+  <div class="chartcard" id="heroCard">
+    <h3 id="heroTitle"></h3>
+    <div class="big" id="heroBig"></div>
+    <div class="note" id="heroSub"></div>
+    <svg id="heroChart" class="chart" height="260" role="img" aria-label="단지별 매매 중간값 추이"></svg>
+    <div class="hdots"><button class="hnav" data-hstep="-1" aria-label="이전 단지">‹</button><span id="heroDots"></span><button class="hnav" data-hstep="1" aria-label="다음 단지">›</button></div>
+  </div>
+</div></section>
+
+<style>
+.sec{padding-block:56px}.sec>.in>h2+p{color:var(--sub);margin:8px 0 24px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:13px;color:var(--sub);font-weight:600}td.p{font-weight:700}
+.up{color:var(--coral);font-weight:700}.dn{color:#2f7fd6;font-weight:700}.eq{color:var(--sub)}
+.dtabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}.dtabs button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:40px;padding:0 14px;cursor:pointer;font-weight:600;font-size:14px}.dtabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+td .na{color:var(--sub);font-weight:400}
+.lnk{background:none;border:0;padding:0;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
+</style>
+<section class="sec" id="today"><div class="in">
+  <h2>강동 국민평형 시세판</h2>
+  <p>19개 단지의 전용 59㎡·84㎡ 가장 최근 매매. 변동은 같은 단지·같은 평형의 직전 매매와 비교합니다.</p>
+  <div class="ctl" style="margin:0 0 12px"><div class="seg" id="segPy" role="group" aria-label="평형"><button data-py="84">84㎡</button><button data-py="59">59㎡</button></div></div>
+  <div class="dtabs" id="dtabs" role="group" aria-label="동 선택"></div>
+  <div class="scroll"><table><thead><tr><th>단지</th><th>동</th><th>전용</th><th>최근 매매</th><th>계약일</th><th>직전 대비</th></tr></thead><tbody id="todayRows"></tbody></table></div>
+</div></section>
+
+<style>
+#trend{background:var(--soft)}
+.tr{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;align-items:stretch}
+.cloud{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-wrap:wrap;gap:16px 20px;align-items:center;align-content:center;justify-content:center;min-height:300px}
+.cloud span{line-height:1.1;letter-spacing:-.02em;font-weight:700;color:var(--teal)}
+.cloud span.h{color:var(--coral)}.cloud span.l{color:var(--sub);font-weight:600}
+.rank{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.rank h3{font-size:16px;margin-bottom:12px}
+.rank ol{list-style:none;margin:0;padding:0}.rank li{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);font-size:17px;font-weight:600}
+.rank li:last-child{border:0}.rank li b{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--teal);font-size:15px}
+.rank li:first-child b{background:var(--coral);color:#fff}.rank h3 small{font-size:12px;color:var(--sub);font-weight:600;margin-left:4px}.rank li em.up{color:var(--coral)}.rank .sub{margin-top:18px;padding-top:14px;border-top:2px solid var(--line)}.rank .sub h4{font-size:13px;color:var(--sub);margin:0 0 4px}.rank .sub li{font-size:14px;padding:7px 0;gap:10px;border:0;font-weight:500}.rank .sub li b{width:22px;height:22px;font-size:12px;background:none!important;color:var(--sub)!important}.rank li em{margin-left:auto;font-style:normal;font-size:13px;font-weight:700}
+.tbadge{display:inline-block;font-size:12px;font-weight:700;color:var(--coral);border:1px solid var(--coral);border-radius:99px;padding:2px 10px;margin-left:8px;vertical-align:middle}
+@media(max-width:860px){.tr{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="trend"><div class="in">
+  <h2>관심 키워드<span class="tbadge">예시 화면</span></h2>
+  <p>이번 달 강동 사람들이 주목한 키워드입니다. 네이버 검색 자료로 관심이 어디로 움직이는지 매달 1일 새로 보여드립니다.</p>
+  <div class="tr">
+    <div class="cloud" id="cloud" aria-label="강동구 아파트 연관 검색어"></div>
+    <div class="rank"><h3>급상승 키워드 TOP 5 <small>지난달 대비</small></h3><ol id="riseL"></ol><div class="sub"><h4>검색량 순위 TOP 5</h4><ol id="rankL"></ol></div></div>
+  </div>
+  <p class="note" style="margin-top:10px">예시 화면: 네이버 검색광고 API 연결 전이라 키워드와 순위는 실제 자료가 아니며, 증가율은 연결 후 표시됩니다. 검색량이 적은 키워드는 급상승 순위에서 제외합니다.</p>
+</div></section>
+
+<style>
+#director{border-block:1px solid var(--line);padding-block:24px}
+#director .in{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.dimg{width:88px;height:88px;border-radius:50%;object-fit:cover;object-position:50% 18%;background:#fff;flex:none;border:1px solid var(--line)}
+.dname{flex:none;font-size:15px;color:var(--sub);line-height:1.3}.dname b{display:block;color:var(--ink);font-size:24px;letter-spacing:-.02em}
+.marq{flex:1 1 280px;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.marq ul{display:flex;width:max-content;list-style:none;margin:0;padding:0;animation:side 40s linear infinite}
+.marq:hover ul{animation-play-state:paused}
+.marq li{white-space:nowrap;font-size:17px;color:var(--sub);padding-right:36px}
+.marq li b{color:var(--teal);font-weight:600;margin-right:6px}
+@keyframes side{to{transform:translateX(-50%)}}
+.more{flex:none;background:none;border:0;color:var(--teal);min-height:44px;padding:0 4px;font-weight:700;font-size:16px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){.marq{-webkit-mask:none;mask:none}.marq ul{flex-wrap:wrap;width:auto}.marq li[aria-hidden]{display:none}}
+@media(max-width:720px){.marq{flex-basis:100%;order:3}}
+</style>
+<section id="director"><div class="in">
+  <img class="dimg" src="director.jpg" alt="강동아파트랩 연구소장 노철오" width="88" height="88">
+  <div class="dname">연구소장<b>노철오</b></div>
+  <div class="marq" aria-label="주요 경력"><ul id="career"></ul></div>
+  <button class="more" data-about>소개 더보기</button>
+</div></section>
+
+<style>
+#find{background:var(--soft)}
+.dong{margin-top:28px}.dong h3{font-size:16px;margin-bottom:12px;color:var(--sub)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.apt{display:block;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;min-height:92px}
+.sbar{display:flex;align-items:center;gap:12px;width:100%;max-width:640px;min-height:60px;padding:0 20px;border:2px solid var(--teal);border-radius:999px;background:var(--card);color:var(--sub);font-size:17px;cursor:pointer;text-align:left}
+.sbar svg{width:24px;height:24px;color:var(--teal);flex:none}
+.dquick{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}#dquick button{min-height:46px;padding:0 18px;font-size:15px}#dquick button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}#dquick button[aria-pressed=true] .note{color:#cfeae7}.fgrid{margin-top:16px}.fsearch{margin-top:20px}.sbar.sm{min-height:48px;font-size:15px;border-width:1.5px;max-width:420px}.dquick button{border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:40px;padding:0 14px;cursor:pointer;font-weight:600;font-size:14px}
+#srch{position:fixed;inset:0;z-index:30;background:var(--bg);overflow-y:auto}#srch[hidden]{display:none}
+#srch .top{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 0}
+#srch .top .in{display:flex;gap:10px;align-items:center}
+#sq{flex:1;font:inherit;font-size:17px;min-height:52px;border:2px solid var(--teal);border-radius:999px;padding:0 20px;background:var(--card);color:var(--ink);outline:none}
+#sclose{border:0;background:none;font-weight:700;min-height:44px;padding:0 8px;cursor:pointer}
+#srch .dquick{margin:16px 0 8px}#srch .dquick button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#sres{list-style:none;margin:0;padding:0 0 40px}#sres button{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:16px 4px;cursor:pointer;font-size:17px}
+#sres button span{color:var(--sub);font-size:14px;white-space:nowrap}#sres .none{padding:24px 4px;color:var(--sub)}
+.apt:hover{border-color:var(--teal)}.apt b{display:block;font-size:16px;line-height:1.35}
+.apt .tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;margin-bottom:8px;background:var(--soft);color:var(--teal)}
+.apt .tag.c{background:var(--teal);color:#fff}.apt .v{margin-top:8px;font-size:14px;color:var(--sub)}.apt .v strong{color:var(--ink)}
+</style>
+<section class="sec" id="find"><div class="in">
+  <h2>단지 찾기</h2>
+  <p>강동구 7개 동, 19개 대표 단지. 동을 누르면 단지가 바로 나옵니다.</p>
+<div class="dquick" id="dquick" role="group" aria-label="동 선택"></div>
+  <div class="grid fgrid" id="fgrid"></div>
+  <div class="fsearch">  <button class="sbar sm" data-search><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>단지명 검색 (예: 포레온)</span></button></div>
+</div></section>
+
+<style>
+.vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.vid{border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.vid .ph{aspect-ratio:9/12;background:linear-gradient(160deg,var(--teal),var(--deep));display:grid;place-items:center;color:#fff;position:relative}
+.vid .ph span{position:absolute;left:14px;top:14px;font-weight:800;font-size:18px;line-height:1.3;max-width:80%}
+.vid .ph i{width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-style:normal;font-size:22px}
+.vid p{padding:12px 14px;font-weight:600;font-size:15px}
+@media(max-width:640px){.vids{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.vid:nth-child(3){display:none}}
+</style>
+<section class="sec" id="videos"><div class="in">
+  <h2>이번 달 시황브리핑</h2>
+  <p>단지별 시세 흐름을 연구소장이 직접 브리핑합니다. 유튜브에 올리면 단지 페이지와 이곳에 자동으로 들어옵니다.</p>
+  <div class="vids">
+    <div class="vid"><div class="ph"><span>[코오롱1차]<br>1월 시황브리핑</span><i>▶</i></div><p>코오롱1차 2027년 1월 시황브리핑</p></div>
+    <div class="vid"><div class="ph"><span>[성내이편한세상1차]<br>1월 시황브리핑</span><i>▶</i></div><p>성내이편한세상1차 2027년 1월 시황브리핑</p></div>
+    <div class="vid"><div class="ph"><span>[올림픽파크포레온]<br>1월 시황브리핑</span><i>▶</i></div><p>올림픽파크포레온 2027년 1월 시황브리핑</p></div>
+  </div>
+  <p class="note" style="margin-top:10px">예시 자리: 실제 유튜브 영상이 연결되기 전 모습입니다.</p>
+</div></section>
+</main>
+
+<style>
+#apt[hidden]{display:none}
+.ah{background:var(--deep);color:#fff;padding-block:28px 32px}
+.info{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.info span{background:rgba(255,255,255,.12);border-radius:10px;padding:8px 12px;font-size:14px;line-height:1.3}.info b{display:block;font-size:12px;color:#9fd3cd;font-weight:600;margin-bottom:2px}.info i{font-style:normal;color:#8fb8b3}.info small{flex-basis:100%;color:#9fc7c2;font-size:12px}
+.ah .back{background:none;border:0;color:#bfe0dc;cursor:pointer;min-height:44px;padding:0;font-weight:600}
+.ah h1{font-size:clamp(28px,4.5vw,44px);letter-spacing:-.03em;line-height:1.15;margin-top:4px}.ah p{color:#bfe0dc;margin-top:6px}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 8px}
+.seg{display:flex;background:var(--soft);border-radius:999px;padding:4px}
+.seg button{border:0;background:none;min-height:40px;padding:0 16px;border-radius:999px;font-weight:600;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--teal);color:#fff}
+.areas{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.areas button{border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:36px;padding:0 12px;cursor:pointer;font-size:14px}
+.areas button[aria-pressed=true]{border-color:var(--teal);color:var(--teal);font-weight:700}
+.chart{display:block;width:100%}
+.charth{font-weight:700;margin-top:16px}.lg{font-weight:500;font-size:13px;color:var(--sub);margin-left:10px;white-space:nowrap}.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 8px;vertical-align:-1px}.lg .a{background:#0f6e6a}.lg .b{background:#0f6e6a;opacity:.22}
+.empty{padding:40px 20px;text-align:center;background:var(--soft);border-radius:16px;color:var(--sub)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+@media(max-width:720px){.two{grid-template-columns:minmax(0,1fr)}}
+.cta{background:var(--teal);color:#fff;border-radius:20px;padding:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-top:32px}
+.cta h3{font-size:22px;letter-spacing:-.02em}.cta .bs{display:flex;gap:10px;flex-wrap:wrap}
+</style>
+<style>
+#about[hidden]{display:none}
+.photo{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:20px;background:#fff}
+.lead{font-size:clamp(18px,2.2vw,22px);line-height:1.6;max-width:40em;margin-top:16px}
+.pr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:32px}
+.pr div{background:var(--soft);border-radius:16px;padding:20px}.pr b{display:block;font-size:30px;color:var(--teal);letter-spacing:-.03em;line-height:1.2}
+.pr span{font-size:15px;color:var(--sub)}
+@media(max-width:860px){.pr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.bio{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:40px;margin-top:28px;align-items:start}
+.bio img{position:sticky;top:84px}
+.bio h3{font-size:15px;color:var(--teal);margin:28px 0 6px}.bio h3:first-child{margin-top:0}
+.bio ul{list-style:none;margin:0;padding:0}.bio li{display:flex;gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.bio li b{flex:none;width:84px;color:var(--sub);font-weight:600;font-variant-numeric:tabular-nums}
+@media(max-width:720px){.bio{grid-template-columns:minmax(0,1fr)}.bio img{position:static;max-width:240px}}
+</style>
+<main id="about" hidden>
+  <section class="ah"><div class="in"><button class="back" data-home>← 처음으로</button><h1>연구소 소개</h1><p>데이터로 증명하는 강동의 가치</p></div></section>
+  <section class="sec"><div class="in">
+    <h2>강동아파트랩은</h2>
+    <p class="lead">전국을 다루는 부동산 앱은 많지만, 강동구 아파트 시장만 깊이 들여다보는 곳은 드뭅니다. 강동아파트랩은 강동 아파트 시장에 특화된 정보를 드리기 위해 만들었습니다.</p>
+    <p class="lead">강동구 대표 단지의 실거래를 매일 모아 쌓고, 그 데이터를 바탕으로 강동 아파트 시장을 정확하게 진단합니다. 강동에서 일하는 공인중개사이자 부동산학 연구자가 숫자를 직접 확인하고, 현장의 맥락을 더해 해석합니다.</p>
+    <div class="pr">
+      <div><b>19개</b><span>강동구 7개 동 대표 단지</span></div>
+      <div><b>매일</b><span>국토교통부 실거래 자동 갱신</span></div>
+      <div><b>월·분기·연도</b><span>매매·전세·월세 시세 흐름</span></div>
+      <div><b>월 1회</b><span>연구소장의 단지별 시황브리핑</span></div>
+    </div>
+  </div></section>
+  <section class="sec" style="background:var(--soft)"><div class="in">
+    <h2>연구소장 약력</h2>
+    <div class="bio">
+      <img class="photo" src="director.jpg" alt="강동아파트랩 연구소장 노철오" width="600" height="800">
+      <div>
+        <h3>학력</h3><ul><li><b>2025</b><span>강원대학교 일반대학원 부동산학 박사과정 수료</span></li><li><b>2013</b><span>건국대학교 부동산대학원 석사 졸업</span></li><li><b>2001</b><span>경희대학교 졸업</span></li></ul>
+        <h3>현직</h3><ul><li><b>현재</b><span>강동아파트랩 연구소장</span></li><li><b>현재</b><span>청년공인중개사사무소 강동점 대표 공인중개사 (강동역 3번 출구)</span></li><li><b>현업</b><span>부동산 업무 20년 이상, 상담 3,000건 이상</span></li></ul>
+        <h3>경력</h3><ul><li><b>2010~</b><span>중앙일보 부동산자문위원 16년 (재산리모델링 자문)</span></li></ul>
+        <h3>수상</h3><ul><li><b>2026</b><span>대한부동산학회 우수논문상 (제11회 부동산 산업의날 기념 2026 추계학술대회)</span></li><li><b>2026</b><span>대한부동산학회 학술상</span></li><li><b>2025</b><span>한국공인중개사협회 서울시 남부회 표창</span></li><li><b>2022</b><span>강동구청장 표창</span></li></ul>
+        <h3>연구</h3><ul><li><b>2025~26</b><span>대한부동산학회지 논문 게재 2편</span></li><li><b>석사논문</b><span>「은퇴가구의 자산구조 특징에 관한 연구」 (건국대학교 석사학위논문)</span></li></ul>
+        <h3>저서·방송</h3><ul><li><b>저서</b><span>「7일만에 끝내는 부동산+경매」 (팍스넷출판)</span></li><li><b>방송</b><span>KBS 「더 보다」(2026), 이데일리TV, 토마토TV, 아시아경제TV 등 출연</span></li><li><b>유튜브</b><span>노철오TV</span></li></ul>
+      </div>
+    </div>
+  </div></section>
+</main>
+
+<style>
+#form[hidden]{display:none}
+.fm{max-width:720px;display:grid;gap:18px;margin-top:8px}
+.fm label,.fm legend{font-weight:700;font-size:15px;display:block;margin-bottom:6px}
+.fm .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.fm input[type=text],.fm input[type=tel],.fm select,.fm textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;min-height:48px;padding:10px 14px}
+.fm textarea{min-height:96px;resize:vertical}
+.fm input:focus,.fm select:focus,.fm textarea:focus{border-color:var(--teal);outline:none}
+.fm fieldset{border:0;margin:0;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{font-weight:500;margin:0;display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer;background:var(--card)}
+.chips input{accent-color:var(--teal);width:18px;height:18px}
+.fm .agree{font-weight:500;margin:0;display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--sub);background:var(--soft);padding:14px;border-radius:12px}
+.agree input{accent-color:var(--teal);width:20px;height:20px;flex:none;margin-top:2px}
+.done{background:var(--soft);border-radius:16px;padding:28px;max-width:720px}
+@media(max-width:600px){.fm .row{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="form" hidden>
+  <section class="ah"><div class="in"><button class="back" data-home>← 처음으로</button><h1 id="fTitle"></h1><p id="fSub"></p></div></section>
+  <section class="sec"><div class="in">
+    <form class="fm" id="fm" novalidate>
+      <div class="row">
+        <div><label for="fApt" id="fAptL">단지</label><select id="fApt"></select></div>
+        <div><label for="fArea">전용면적·평형</label><input type="text" id="fArea" placeholder="예: 84㎡, 34평"></div>
+      </div>
+      <fieldset><legend id="fKindL">거래 유형</legend><div class="chips">
+        <label><input type="checkbox" id="kS" value="매매">매매</label><label><input type="checkbox" id="kJ" value="전세">전세</label><label><input type="checkbox" id="kM" value="월세">월세</label>
+      </div></fieldset>
+      <div class="row">
+        <div><label for="fPrice" id="fPriceL">희망 가격</label><input type="text" id="fPrice" placeholder="예: 12억, 협의 가능"></div>
+        <div><label for="fWhen" id="fWhenL">입주 가능 시기</label><input type="text" id="fWhen" placeholder="예: 2027년 3월, 협의"></div>
+      </div>
+      <div class="row" id="fDongRow">
+        <div><label for="fDong">동·호수 (선택)</label><input type="text" id="fDong" placeholder="예: 103동 15층"></div>
+        <div><label for="fState">현재 상태 (선택)</label><select id="fState"><option>자가 거주 중</option><option>세입자 거주 중</option><option>공실</option></select></div>
+      </div>
+      <div class="row">
+        <div><label for="fName">성함</label><input type="text" id="fName" autocomplete="name" required></div>
+        <div><label for="fTel">연락처</label><input type="tel" id="fTel" autocomplete="tel" placeholder="010-0000-0000" required></div>
+      </div>
+      <fieldset id="fCarrierWrap"><legend>소유자 휴대폰 통신사 <span style="color:var(--coral)">(필수)</span></legend><div class="chips">
+        <label><input type="radio" name="carrier" id="cSKT" value="SKT">SKT</label><label><input type="radio" name="carrier" id="cKT" value="KT">KT</label><label><input type="radio" name="carrier" id="cLGU" value="LG U+">LG U+</label><label><input type="radio" name="carrier" id="cMVNO" value="알뜰폰">알뜰폰</label>
+      </div><p class="note" style="margin-top:6px">매물 광고 시 소유자 본인 확인에 필요합니다.</p></fieldset>
+      <div><label for="fMemo">남기실 말씀 (선택)</label><textarea id="fMemo"></textarea></div>
+      <label class="agree"><input type="checkbox" id="fAgree" required><span>상담을 위해 성함과 연락처를 수집하며, 상담 완료 후 관련 법령에 따라 보관·파기합니다. 개인정보 수집에 동의합니다.</span></label>
+      <p class="note" id="fErr" role="alert"></p>
+      <div><button class="btn" type="submit" id="fBtn">신청하기</button></div>
+    </form>
+    <div class="done" id="fDone" hidden><h2>시안에서는 전송되지 않습니다</h2><p style="margin-top:10px">실제 사이트에서는 이 신청이 연구소장에게 메일로 바로 전달되고, 확인 후 전화드립니다. 급하시면 02-554-7114로 연락 주세요.</p><button class="btn o" style="margin-top:18px" data-home>처음으로</button></div>
+  </div></section>
+</main>
+
+<main id="apt" hidden>
+  <section class="ah"><div class="in"><button class="back" data-home>← 전체 단지</button><h1 id="aName"></h1><p id="aMeta"></p><div class="info" id="aInfo"></div></div></section>
+  <section class="sec" style="padding-top:8px"><div class="in">
+    <div class="ctl">
+      <div class="seg" id="segType" role="group" aria-label="거래 유형"><button data-v="S">매매</button><button data-v="J">전세</button><button data-v="M">월세</button></div>
+      <div class="seg" id="segUnit" role="group" aria-label="기간 단위"><button data-v="m">월</button><button data-v="q">분기</button><button data-v="y">연도</button></div>
+      <div class="seg" id="segRange" role="group" aria-label="보는 기간"><button data-v="3">3년</button><button data-v="5">5년</button><button data-v="10">10년</button></div>
+    </div>
+    <div class="areas" id="areas" role="group" aria-label="전용면적"></div>
+    <div id="charts"></div>
+    <p class="note" id="chartNote"></p>
+
+    <h2 style="margin-top:48px;font-size:24px">이 단지 시황브리핑</h2>
+    <div class="vids" style="margin-top:16px;grid-template-columns:minmax(0,240px)"><div class="vid"><div class="ph"><span id="aVidT"></span><i>▶</i></div><p>예시 자리: 유튜브 연결 후 최신 영상이 들어옵니다</p></div></div>
+
+    <h2 style="margin-top:48px;font-size:24px" id="dealsH">최근 거래</h2>
+    <div class="scroll" style="margin-top:12px"><table><thead><tr><th>계약일</th><th>전용</th><th>층</th><th id="dealsP">금액</th></tr></thead><tbody id="dealRows"></tbody></table></div>
+
+    <div class="cta"><h3 id="ctaH"></h3><div class="bs"><button class="btn" data-form="sell">매물 내놓기</button><button class="btn o" data-form="buy">매수 희망</button><a class="btn o" href="https://pf.kakao.com/_dEyqC/chat">카카오톡 상담</a></div></div>
+  </div></section>
+</main>
+
+<style>
+.band{background:var(--teal);color:#fff;padding-block:48px}
+.band .in{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.band h2{max-width:16em}.band .bs{display:flex;gap:10px;flex-wrap:wrap}
+footer{background:var(--deep);color:#bfe0dc;font-size:14px;padding-block:32px;line-height:1.8}
+footer b{color:#fff}
+</style>
+<div id="srch" hidden role="dialog" aria-label="단지 찾기">
+  <div class="top"><div class="in"><input id="sq" type="search" placeholder="단지명 또는 동 이름" autocomplete="off" aria-label="단지 검색"><button id="sclose" data-sclose>닫기</button></div></div>
+  <div class="in"><div class="dquick" id="sdong"></div><ul id="sres"></ul></div>
+</div>
+<section class="band" id="band"><div class="in">
+  <h2>우리 단지, 지금 내놓으면 얼마일까요?</h2>
+  <div class="bs"><button class="btn" data-form="sell">매물 내놓기</button><button class="btn o" data-form="buy">매수 희망</button><a class="btn o" href="https://pf.kakao.com/_dEyqC/chat">카카오톡 상담</a></div>
+</div></section>
+<footer><div class="in">
+  <b>강동아파트랩</b> · 운영 청년공인중개사사무소 강동점 · 대표 노철오 · 등록번호 11740-2017-00256<br>
+  서울시 강동구 성내동 196-8, 코오롱상가 103호 · 02-554-7114<br>
+  출처: 국토교통부 실거래가(공공데이터포털). <span id="asof"></span> 계약 후 30일 안에 신고하므로 최근 거래는 늦게 나타날 수 있습니다. 해제된 거래는 제외합니다.
+</div></footer>
+
+<script>
+{
+const A=[
+{id:'kolon',n:'코오롱1차',d:'성내동',c:1},{id:'epyeon1',n:'성내이편한세상1차',d:'성내동',c:1},{id:'epyeon2',n:'성내이편한세상2차',d:'성내동',c:1},
+{id:'samsung',n:'성내삼성',d:'성내동',c:1},{id:'hanyang',n:'성내올림픽파크한양수자인',d:'성내동',c:1},
+{id:'palace',n:'래미안강동팰리스',d:'천호동',c:1},{id:'taeyoung',n:'천호태영',d:'천호동',c:1},{id:'cheonhosamsung',n:'천호삼성',d:'천호동',c:1},
+{id:'millennial',n:'강동밀레니얼중흥S클래스',d:'천호동',c:1},{id:'centralcity',n:'더샵강동센트럴시티',d:'천호동',c:1},
+{id:'foreon',n:'올림픽파크포레온',d:'둔촌동',c:1},
+{id:'prior',n:'프라이어팰리스',d:'암사동',c:0},{id:'lottecastle',n:'강동롯데캐슬퍼스트',d:'암사동',c:0},{id:'sunsa',n:'선사현대',d:'암사동',c:0},
+{id:'hillstate',n:'고덕래미안힐스테이트',d:'고덕동',c:0},{id:'ipark',n:'고덕아이파크',d:'고덕동',c:0},{id:'gracium',n:'고덕그라시움',d:'고덕동',c:0},
+{id:'solvenue',n:'래미안솔베뉴',d:'명일동',c:0},{id:'arteon',n:'고덕아르테온',d:'상일동',c:0}];
+const CAREER=[['2026','대한부동산학회 우수논문상'],['2026','KBS 「더 보다」 출연'],['','중앙일보 부동산자문위원 16년'],['','강원대 부동산학 박사과정 수료'],['','부동산 업무 20년 이상'],['2025','한국공인중개사협회 서울시 남부회 표창'],['2022','강동구청장 표창'],['저서','「7일만에 끝내는 부동산+경매」']];
+{const li=CAREER.map(([y,t])=>`<li>${y?`<b>${y}</b>`:''}${t}</li>`).join('');document.getElementById('career').innerHTML=li+li.replace(/<li>/g,'<li aria-hidden="true">')}
+const KW=[['강동구아파트',5],['올림픽파크포레온',5],['고덕그라시움',4],['강동구아파트매매',4],['강동구아파트시세',4],['고덕아르테온',3],['래미안강동팰리스',3],['둔촌주공',3],['래미안솔베뉴',3],['고덕래미안힐스테이트',2],['강동구신축아파트',2],['강동구아파트전세',2],['천호동아파트',2],['성내동아파트',2],['고덕동아파트',2],['명일동아파트',1],['암사동아파트',1],['강동역아파트',1],['강동구청역아파트',1],['선사현대',1],['강동롯데캐슬퍼스트',1],['프라이어팰리스',1],['코오롱1차',1]];
+function trend(){const sz=[0,16,20,26,34,46];
+  const ord=[];KW.forEach((x,i)=>i%2?ord.push(x):ord.unshift(x));
+  document.getElementById('cloud').innerHTML=ord.map(([k,w],i)=>`<span class="${w>=5?'h':w<=1?'l':''}" style="font-size:${sz[w]}px">${k}</span>`).join('');
+  const rise=['천호동아파트','강동구아파트전세','래미안솔베뉴','9호선연장','강동역아파트'];
+  document.getElementById('riseL').innerHTML=rise.map((k,i)=>`<li><b>${i+1}</b>${k}<em class="up">▲ ○○%</em></li>`).join('');
+  document.getElementById('rankL').innerHTML=KW.slice(0,5).map(([k],i)=>`<li><b>${i+1}</b>${k}</li>`).join('');}
+trend();
+fetch('trend.json').then(r=>r.ok?r.json():null).then(t=>{if(!t)return;
+  const G=t.cloud.map(x=>x[1]),mx=Math.max(...G),mn=Math.min(...G),lv=n=>mx===mn?3:1+Math.round((n-mn)/(mx-mn)*4);
+  const ord=[];t.cloud.forEach((x,i)=>i%2?ord.push(x):ord.unshift(x));const sz=[0,16,20,26,34,46];
+  document.getElementById('cloud').innerHTML=ord.map(([k,n])=>{const w=lv(n);return `<span class="${w>=5?'h':w<=1?'l':''}" style="font-size:${sz[w]}px" title="월간 검색 ${n.toLocaleString()}회">${k}</span>`}).join('');
+  document.getElementById('riseL').innerHTML=t.rise.length?t.rise.map(([k,p],i)=>`<li><b>${i+1}</b>${k}<em class="up">▲ ${p}%</em></li>`).join(''):`<li class="na" style="font-size:14px;color:var(--sub);font-weight:500">${t.hasPrev?'지난달보다 크게 늘어난 키워드가 없습니다.':'두 달치 자료가 쌓이는 다음 달부터 표시됩니다.'}</li>`;
+  document.getElementById('rankL').innerHTML=t.top.map(([k],i)=>`<li><b>${i+1}</b>${k}</li>`).join('');
+  const m=t.month.split('-');document.querySelector('#trend .tbadge').textContent=`${m[0]}년 ${+m[1]}월`;
+  document.querySelector('#trend .note').textContent='출처: 네이버 검색광고 키워드 도구, 최근 한 달 PC·모바일 검색수. 검색량이 적은 키워드는 급상승 순위에서 제외합니다.';
+}).catch(()=>{});
+const DONGS=['성내동','천호동','둔촌동','암사동','고덕동','명일동','상일동'];
+const TN={S:'매매',J:'전세',M:'월세'};
+let D={},st={t:'S',u:'q',a:null,r:'5'};
+const $=i=>document.getElementById(i);
+const won=n=>{const a=Math.floor(n/10000),b=n%10000;return [a?a+'억':'',b?b.toLocaleString()+'만':''].filter(Boolean).join(' ')||'0'};
+const ax=n=>n>=10000?(n/10000).toFixed(n>=100000?0:1).replace(/\.0$/,'')+'억':n.toLocaleString()+'만';
+const sq=a=>Math.floor(a)+'㎡';
+const med=v=>{v=[...v].sort((x,y)=>x-y);const m=v.length>>1;return v.length%2?v[m]:Math.round((v[m-1]+v[m])/2)};
+const pk=(d,u)=>u==='m'?d.slice(0,7):u==='y'?d.slice(0,4):d.slice(0,4)+' '+(Math.floor((+d.slice(5,7)-1)/3)+1)+'분기';
+let goAfter='',fKind='sell',cur='',heroI=0,heroT=0,heroHold=false,heroShow=()=>{};
+function periods(u,lo,hi){const out=[];let y=+lo.slice(0,4),m=+lo.slice(5,7);const Y=+hi.slice(0,4),M=+hi.slice(5,7);while(y<Y||(y===Y&&m<=M)){const k=pk(`${y}-${String(m).padStart(2,'0')}-01`,u);if(out.at(-1)!==k)out.push(k);if(++m>12){m=1;y++}}return out}
+
+function series(rows,u,f,lo,hi){const g={};for(const r of rows)(g[pk(r[1],u)]??=[]).push(f(r));return periods(u,lo,hi).map(k=>({k,y:g[k]?med(g[k]):null,n:g[k]?.length||0}))}
+
+function draw(svg,pts,fmt){
+  const W=svg.clientWidth||600,H=+svg.getAttribute('height'),L=58,R=34,T=22,B=34;
+  const v=pts.filter(p=>p.y!=null);if(!v.length){svg.innerHTML='';return}
+  let lo=Math.min(...v.map(p=>p.y)),hi=Math.max(...v.map(p=>p.y));const pad=(hi-lo)*.12||hi*.05||1;lo-=pad;hi+=pad;
+  const X=i=>L+(pts.length<2?(W-L-R)/2:i*(W-L-R)/(pts.length-1)),Y=y=>T+(hi-y)/(hi-lo)*(H-T-B);
+  const cs=getComputedStyle(document.documentElement),ln=cs.getPropertyValue('--line'),sub=cs.getPropertyValue('--sub');
+  let s='';for(let i=0;i<=3;i++){const y=lo+(hi-lo)*i/3;s+=`<line x1="${L}" x2="${W-R}" y1="${Y(y)}" y2="${Y(y)}" stroke="${ln}"/><text x="${L-8}" y="${Y(y)+4}" text-anchor="end" font-size="12" fill="${sub}">${fmt(Math.round(y))}</text>`}
+  const step=Math.ceil(pts.length/Math.max(2,Math.floor((W-L-R)/78)));
+  pts.forEach((p,i)=>{if(i%step===0||i===pts.length-1&&pts.length-1-i<step&&i%step!==0&&false)s+=`<text x="${X(i)}" y="${H-10}" text-anchor="middle" font-size="12" fill="${sub}">${p.k.replace(/^20/,'')}</text>`});
+  let d='',on=false;pts.forEach((p,i)=>{if(p.y==null){on=false;return}d+=(on?'L':'M')+X(i)+' '+Y(p.y);on=true});
+  s+=`<path d="${d}" fill="none" stroke="#0f6e6a" stroke-width="2.5" stroke-linejoin="round"/>`;
+  const last=v.at(-1);
+  pts.forEach((p,i)=>{if(p.y==null)return;const lt=p===last;s+=`<circle cx="${X(i)}" cy="${Y(p.y)}" r="${lt?5:3.2}" fill="${lt?'#ff5f45':'#0f6e6a'}"><title>${p.k} · ${fmt(p.y)} · ${p.n}건</title></circle>`;if(p.n<=2)s+=`<text x="${X(i)}" y="${Y(p.y)-9}" text-anchor="middle" font-size="11" fill="${sub}">${p.n}건</text>`});
+  svg.innerHTML=s;
+}
+const hooks=[];const ro=new ResizeObserver(()=>hooks.forEach(f=>f()));
+function drawBars(svg,ks,tot,mine,lbl){
+  const W=svg.clientWidth||600,H=+svg.getAttribute('height'),L=58,R=34,T=14,B=36;
+  const cs=getComputedStyle(document.documentElement),ln=cs.getPropertyValue('--line'),sub=cs.getPropertyValue('--sub'),soft=cs.getPropertyValue('--soft');
+  const mx=Math.max(1,...tot),n=ks.length,slot=(W-L-R)/Math.max(1,n-1||1),bw=Math.max(3,Math.min(28,(W-L-R)/n*0.62));
+  const X=i=>L+(n<2?(W-L-R)/2:i*(W-L-R)/(n-1)),Y=v=>T+(1-v/mx)*(H-T-B);
+  let s='';const tk=mx<=4?[0,mx]:[0,Math.round(mx/2),mx];
+  tk.forEach(v=>{s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${ln}"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="${sub}">${v}건</text>`});
+  ks.forEach((k,i)=>{if(!tot[i])return;const x=X(i)-bw/2;
+    s+=`<rect x="${x}" y="${Y(tot[i])}" width="${bw}" height="${Y(0)-Y(tot[i])}" rx="2" fill="#0f6e6a" fill-opacity=".22"><title>${k} · 전체 ${tot[i]}건</title></rect>`;
+    if(mine[i])s+=`<rect x="${x}" y="${Y(mine[i])}" width="${bw}" height="${Y(0)-Y(mine[i])}" rx="2" fill="#0f6e6a"><title>${k} · ${lbl} ${mine[i]}건 / 전체 ${tot[i]}건</title></rect>`});
+  const step=Math.ceil(n/Math.max(2,Math.floor((W-L-R)/78)));
+  ks.forEach((k,i)=>{if(i%step===0)s+=`<text x="${X(i)}" y="${H-10}" text-anchor="middle" font-size="12" fill="${sub}">${k.replace(/^20/,'')}</text>`});
+  svg.innerHTML=s;
+}
+function plot(svg,pts,fmt){const f=()=>draw(svg,pts,fmt);hooks.push(f);ro.observe(svg);f()}
+
+let py='84',dong='전체';
+const inPy=a=>py==='84'?a>=83&&a<86:a>=58&&a<61;
+function board(){
+  for(const b of $('segPy').children)b.setAttribute('aria-pressed',b.dataset.py===py);
+  $('dtabs').innerHTML=['전체',...DONGS].map(d=>`<button data-dong="${d}" aria-pressed="${d===dong}">${d}</button>`).join('');
+  $('todayRows').innerHTML=A.filter(a=>dong==='전체'||a.d===dong).map(a=>{
+    const nm=`<td><button class="lnk" data-apt="${a.id}">${a.n}</button></td><td>${a.d.replace('동','')}</td>`;
+    if(!a.k)return `<tr>${nm}<td colspan="4" class="na">자료 연결 예정</td></tr>`;
+    const s=D[a.k].filter(r=>r[0]==='S'&&inPy(r[2]));if(!s.length)return `<tr>${nm}<td colspan="4" class="na">${py}㎡ 매매 기록 없음</td></tr>`;
+    const r=s[0],prev=s.slice(1).find(x=>sq(x[2])===sq(r[2]));const df=prev?r[4]-prev[4]:null;
+    const ch=df==null?'<span class="eq">–</span>':df>0?`<span class="up">▲ ${won(df)}</span>`:df<0?`<span class="dn">▼ ${won(-df)}</span>`:'<span class="eq">보합</span>';
+    return `<tr>${nm}<td>${sq(r[2])}</td><td class="p">${won(r[4])}</td><td>${r[1].slice(2).replace(/-/g,'.')}</td><td>${ch}</td></tr>`}).join('');
+}
+let fd='성내동';
+function fDong(d){fd=d;
+  $('dquick').innerHTML=DONGS.map(x=>`<button data-fd="${x}" aria-pressed="${x===d}">${x} <span class="note">${A.filter(a=>a.d===x).length}</span></button>`).join('');
+  $('fgrid').innerHTML=A.filter(a=>a.d===d).map(a=>{const s=a.k?D[a.k].find(r=>r[0]==='S'):null,f=INFO[a.id]||{};
+    return `<button class="apt" data-apt="${a.id}"><b>${a.n}</b><div class="v">${f.h?f.h.toLocaleString()+'세대 · ':''}${f.y?f.y.slice(0,4)+'년 입주':''}</div><div class="v">${s?`최근 매매 <strong>${won(s[4])}</strong> · ${sq(s[2])}`:'실거래 자료 연결 예정'}</div></button>`}).join('');}
+function home(){
+  const all=Object.values(D).flat();const lo=all.reduce((m,r)=>r[1]<m?r[1]:m,'9'),hi=all.reduce((m,r)=>r[1]>m?r[1]:m,'0');
+  $('asof').textContent=`${hi.replace(/-/g,'.')} 계약분까지 반영.`;
+  // hero: rotate through every complex with enough sale data
+  const lo3=`${+hi.slice(0,4)-3}${hi.slice(4,7)}-01`;
+  const H=A.filter(a=>a.k).map(a=>{const pr=D[a.k].filter(r=>r[0]==='S'),cnt={};pr.forEach(r=>cnt[sq(r[2])]=(cnt[sq(r[2])]||0)+1);
+    const e=Object.entries(cnt).sort((x,y)=>y[1]-x[1])[0];if(!e)return null;const ps=series(pr.filter(r=>sq(r[2])===e[0]&&r[1]>=lo3),'q',r=>r[4],lo3,hi);
+    return ps.filter(p=>p.y!=null).length>=6?{a,top:e[0],ps}:null}).filter(Boolean);
+  $('heroDots').innerHTML=H.map((h,i)=>`<button aria-label="${h.a.n}" data-hero="${i}"></button>`).join('');
+  const show=i=>{heroI=(i+H.length)%H.length;const h=H[heroI],lastp=h.ps.filter(p=>p.y!=null).at(-1);
+    $('heroTitle').innerHTML=`<button class="lnk" data-apt="${h.a.id}">${h.a.n}</button> 전용 ${h.top} 매매 중간값`;
+    $('heroBig').textContent=won(lastp.y);$('heroSub').textContent=`${lastp.k} · ${lastp.n}건 기준 · 최근 3년 분기별`;
+    [...$('heroDots').children].forEach((b,k)=>b.setAttribute('aria-current',k===heroI));
+    hooks.length=0;draw($('heroChart'),h.ps,ax);hooks.push(()=>draw($('heroChart'),h.ps,ax));ro.observe($('heroChart'))};
+  heroShow=show;show(Math.floor(Math.random()*H.length));
+  clearInterval(heroT);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)heroT=setInterval(()=>{if(!heroHold&&!$('home').hidden)show(heroI+1)},6000);
+  // today: 국민평형 시세판
+  board();
+  // find: quick dong chips
+  fDong(fd);
+}
+
+const INFO={
+kolon:{y:'1999',tr:'5호선 강동역 인근'},
+epyeon1:{h:203,d:3,y:'2003.11',p:'1.31',tr:'5호선 강동역 도보 5분'},
+epyeon2:{y:'2004'},
+samsung:{h:1220,d:10,y:'1999.09',c:'삼성물산',t:'중앙난방',p:'1.03',tr:'8호선 강동구청역 도보 6분'},
+hanyang:{h:482,d:5,y:'2016.08',c:'한양',t:'개별난방',co:'계단식',p:'1.2',tr:'8호선 강동구청역 도보 11분',pz:'60㎡ 이하 190 / 60~85㎡ 210 / 85㎡ 초과 82'},
+palace:{h:999,y:'2017.07',c:'삼성물산',t:'개별난방',co:'계단식·중앙코어형',p:'1.2',tr:'5호선 강동역 도보 1분',pz:'59㎡ 231 / 84㎡ 756 / 151·155㎡ 12'},
+taeyoung:{h:385,y:'1999'},
+cheonhosamsung:{y:'1997'},
+millennial:{h:999,y:'2024.12',c:'중흥토건',tr:'5·8호선 천호역 도보 5분'},
+centralcity:{h:670,y:'2025',c:'포스코이앤씨',p:'1.1'},
+foreon:{h:12032,d:85,y:'2024.11',c:'현대건설·HDC현대산업개발·대우건설·롯데건설',t:'지역난방',co:'혼합식',pz:'60㎡ 이하 5,130 / 60~85㎡ 4,370 / 85㎡ 초과 2,532'},
+prior:{h:1622,d:22,y:'2007.07',c:'현대건설·대림산업',t:'개별난방',p:'1.35',tr:'5호선 명일역 도보 6분'},
+lottecastle:{h:3226,d:40,y:'2008.09',c:'롯데건설',t:'개별난방',p:'1.42',tr:'5호선 명일역 도보 5분'},
+sunsa:{h:2938,d:16,y:'2000.06',c:'현대건설·현대산업개발',t:'개별난방',p:'1.03',tr:'8호선 암사역 도보 3분'},
+hillstate:{h:3658,d:51,y:'2016.12',c:'삼성물산·현대건설',t:'지역난방',co:'계단식',p:'1.68'},
+ipark:{h:1142,y:'2011.12',c:'현대산업개발',t:'지역난방',p:'1.8',tr:'5호선 고덕역 도보 7분'},
+gracium:{h:4932,d:53,y:'2019.09',c:'대우건설·현대건설·SK건설',t:'지역난방',co:'계단식',p:'1.4',tr:'5호선 상일동역 도보 6분',pz:'60㎡ 이하 1,964 / 60~85㎡ 2,598 / 85㎡ 초과 370'},
+solvenue:{h:1900,d:13,y:'2019.06',c:'삼성물산',t:'개별난방',co:'계단식',p:'1.2',tr:'5호선 명일역 도보 2분',pz:'49㎡ 307 / 59㎡ 1,136 / 78㎡ 252 / 84㎡ 193 / 103㎡ 12'},
+arteon:{h:4066,d:41,y:'2020.02',c:'현대건설·대림산업',p:'1.59',tr:'5호선 상일동역 인접'}};
+function infoHTML(id){const f=INFO[id]||{},yr=new Date().getFullYear(),na='<i>확인 중</i>';let miss=0;const v=x=>x||(miss++,na);
+  const it=[['세대수 · 동수',f.h?f.h.toLocaleString()+'세대'+(f.d?` · ${f.d}개동`:''):v()],
+    ['입주',f.y?f.y.replace('.','년 ')+(f.y.includes('.')?'월':'년')+` (${yr-+f.y.slice(0,4)+1}년차)`:v()],
+    ['시공사',v(f.c)],['평형 구성 (세대)',v(f.pz)],['주차',f.p?'세대당 '+f.p+'대':v()],['교통',v(f.tr)],
+    ['난방 · 복도',(f.t||f.co)?[f.t,f.co].filter(Boolean).join(' · '):v()]];
+  return it.map(([k,x])=>`<span><b>${k}</b>${x}</span>`).join('')+`<small>공개된 단지 정보 기준${miss?' · 확인 중인 항목은 공식 자료(K-apt) 연결 후 채워집니다':''}.</small>`}
+function apt(id){
+  const a=A.find(x=>x.id===id);if(!a)return route('');
+  $('home').hidden=true;$('about').hidden=true;$('form').hidden=true;$('apt').hidden=false;$('band').hidden=true;scrollTo(0,0);
+  $('aName').textContent=a.n;$('aInfo').innerHTML=infoHTML(a.id);$('aMeta').textContent=`강동구 ${a.d}`;
+  $('aVidT').innerHTML=`[${a.n}]<br>시황브리핑`;$('ctaH').textContent=`${a.n}, 지금 내놓으면 얼마일까요?`;
+  cur=a.n;
+  st.a=null;render(a);
+}
+function render(a){
+  hooks.length=0;
+  for(const [g,key] of [['segType','t'],['segUnit','u'],['segRange','r']])for(const b of $(g).children)b.setAttribute('aria-pressed',b.dataset.v===st[key]);
+  const rows=a.k?D[a.k]:[];const all=Object.values(D).flat();
+  const hi=all.reduce((m,r)=>r[1]>m?r[1]:m,'0'),first=rows.reduce((m,r)=>r[1]<m?r[1]:m,'9');
+  const cut=`${+hi.slice(0,4)-(+st.r)}${hi.slice(4,7)}-01`,lo=first>cut?first.slice(0,8)+'01':cut;
+  const RN={'3':'최근 3년','5':'최근 5년','10':'최근 10년'}[st.r]+(first>cut?' (첫 거래부터)':'');
+  const typ=rows.filter(r=>r[0]===st.t&&r[1]>=lo);
+  if(!a.k){$('areas').innerHTML='';$('charts').innerHTML=`<div class="empty">국토부 자료상 단지명을 확인한 뒤 실거래가가 연결됩니다.</div>`;$('chartNote').textContent='';$('dealRows').innerHTML='';return}
+  const cnt={};typ.forEach(r=>cnt[sq(r[2])]=(cnt[sq(r[2])]||0)+1);
+  const areas=Object.keys(cnt).sort((x,y)=>parseInt(x)-parseInt(y));
+  if(!areas.includes(st.a))st.a=Object.entries(cnt).sort((x,y)=>y[1]-x[1])[0]?.[0]??null;
+  $('areas').innerHTML=areas.map(s=>`<button data-area="${s}" aria-pressed="${s===st.a}">${s} <span class="note">${cnt[s]}건</span></button>`).join('');
+  const sel=typ.filter(r=>sq(r[2])===st.a);
+  const un={m:'월별',q:'분기별',y:'연도별'}[st.u];
+  if(!sel.length){$('charts').innerHTML=`<div class="empty">${RN} 동안 신고된 ${TN[st.t]} 거래가 없습니다.</div>`;$('chartNote').textContent=''}
+  else if(st.t==='M'){
+    $('charts').innerHTML=`<div class="two"><div><div class="charth">보증금 중간값 · ${st.a} · ${un}</div><svg id="c1" class="chart" height="240"></svg></div><div><div class="charth">월세 중간값 · ${st.a} · ${un}</div><svg id="c2" class="chart" height="240"></svg></div></div>`;
+    plot($('c1'),series(sel,st.u,r=>r[4],lo,hi),ax);plot($('c2'),series(sel,st.u,r=>r[5],lo,hi),n=>n+'만');
+  } else {
+    $('charts').innerHTML=`<div class="charth">${TN[st.t]} 중간값 · ${st.a} · ${un}</div><svg id="c1" class="chart" height="300"></svg>`;
+    plot($('c1'),series(sel,st.u,r=>r[4],lo,hi),ax);
+  }
+  if(sel.length){
+    const ks=periods(st.u,lo,hi),g=(rows)=>{const m={};rows.forEach(r=>{const k=pk(r[1],st.u);m[k]=(m[k]||0)+1});return ks.map(k=>m[k]||0)};
+    const tot=g(typ),mine=g(sel);
+    $('charts').insertAdjacentHTML('beforeend',`<div class="charth" style="margin-top:20px">${TN[st.t]} 거래량 · ${un} <span class="lg"><i class="a"></i>${st.a} <i class="b"></i>단지 전체</span></div><svg id="cv" class="chart" height="150"></svg>`);
+    const f=()=>drawBars($('cv'),ks,tot,mine,st.a);hooks.push(f);ro.observe($('cv'));f();
+  }
+  $('chartNote').textContent=sel.length?`${RN} ${sel.length}건. 점 위의 'n건'은 거래가 적은 기간이라 해석에 주의가 필요하다는 뜻입니다. 같은 평형도 동·층·향에 따라 가격이 다릅니다. 거래량 막대의 진한 부분은 선택한 평형, 연한 부분은 단지 전체이며, 최근 한두 달은 신고 기한(계약 후 30일) 때문에 적게 보일 수 있습니다.`:'';
+  $('dealsH').textContent=`최근 ${TN[st.t]} 거래${st.a?' · '+st.a:''}`;$('dealsP').textContent=st.t==='M'?'보증금 / 월세':TN[st.t]+' 금액';
+  $('dealRows').innerHTML=(st.a?sel:typ).slice(0,15).map(r=>`<tr><td>${r[1].slice(2).replace(/-/g,'.')}</td><td>${sq(r[2])}</td><td>${r[3]}층</td><td class="p">${won(r[4])}${r[0]==='M'?' / '+r[5]+'만':''}${r[6]?' <span class="note">직거래</span>':''}</td></tr>`).join('')||'<tr><td colspan="4" class="note">거래가 없습니다.</td></tr>';
+}
+function form(kind){
+  $('home').hidden=true;$('apt').hidden=true;$('about').hidden=true;$('form').hidden=false;$('band').hidden=true;hooks.length=0;scrollTo(0,0);
+  const sell=kind==='sell';
+  $('fTitle').textContent=sell?'매물 내놓기':'매수 희망';
+  $('fSub').textContent=sell?'우리 집 시세 상담부터 매도·임대까지, 연구소장이 직접 연락드립니다.':'원하시는 단지와 조건을 남겨 주시면 맞는 매물을 찾아 연락드립니다.';
+  $('fAptL').textContent=sell?'단지':'관심 단지';$('fKindL').textContent=sell?'내놓을 거래 유형':'원하는 거래 유형';
+  $('fPriceL').textContent=sell?'희망 가격':'예산';$('fWhenL').textContent=sell?'입주 가능 시기':'입주 희망 시기';
+  $('fDongRow').hidden=!sell;$('fCarrierWrap').hidden=!sell;fKind=kind;$('fBtn').textContent=sell?'매물 내놓기 신청':'매수 희망 신청';
+  $('fApt').innerHTML=(sell?'':'<option>아직 정하지 않음</option>')+DONGS.map(d=>`<optgroup label="${d}">${A.filter(a=>a.d===d).map(a=>`<option${a.n===cur?' selected':''}>${a.n}</option>`).join('')}</optgroup>`).join('')+'<option>그 외 단지</option>';
+  $('fm').hidden=false;$('fDone').hidden=true;$('fErr').textContent='';
+}
+$('fm').addEventListener('submit',e=>{e.preventDefault();
+  const miss=[!$('fName').value.trim()&&'성함',!/\d{9,}/.test($('fTel').value.replace(/\D/g,''))&&'연락처',fKind==='sell'&&!document.querySelector('[name=carrier]:checked')&&'소유자 통신사',!$('fAgree').checked&&'개인정보 동의'].filter(Boolean);
+  if(miss.length){$('fErr').textContent=miss.join(', ')+'을(를) 확인해 주세요.';return}
+  $('fm').reset();$('fm').hidden=true;$('fDone').hidden=false;scrollTo(0,0);
+});
+const AL={kolon:'코오롱',epyeon1:'e편한 e-편한 이편한',epyeon2:'e편한 e-편한 이편한',samsung:'삼성',hanyang:'한양 수자인 올림픽파크',palace:'래미안 팰리스',taeyoung:'태영',cheonhosamsung:'삼성',millennial:'중흥 밀레니얼 s클래스',centralcity:'더샵 센트럴',foreon:'포레온 둔촌주공 올파포',prior:'프라이어',lottecastle:'롯데캐슬 롯데',sunsa:'선사 현대',hillstate:'래미안 힐스테이트 고래힐',ipark:'아이파크',gracium:'그라시움',solvenue:'솔베뉴 래미안',arteon:'아르테온'};
+let sDong='';
+const norm=x=>x.toLowerCase().replace(/[\s\-·]/g,'');
+function sRender(){const q=norm($('sq').value);
+  $('sdong').innerHTML=DONGS.map(d=>`<button data-sd="${d}" aria-pressed="${d===sDong}">${d}</button>`).join('');
+  const list=A.filter(a=>(!sDong||a.d===sDong)&&(!q||norm(a.n+a.d+(AL[a.id]||'')).includes(q)));
+  $('sres').innerHTML=(!q&&!sDong)?'<li class="none">단지명을 입력하거나 동을 골라 주세요.</li>':list.length?list.map(a=>`<li><button data-pick="${a.id}">${a.n}<span>${a.d}</span></button></li>`).join(''):'<li class="none">찾는 단지가 없습니다. 강동아파트랩은 19개 대표 단지를 다룹니다.</li>';}
+function sOpen(d){sDong=d||'';$('sq').value='';$('srch').hidden=false;document.body.style.overflow='hidden';sRender();if(!d)$('sq').focus()}
+function sClose(){$('srch').hidden=true;document.body.style.overflow=''}
+$('sq').addEventListener('input',sRender);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('srch').hidden)sClose()});
+function route(h){
+  h=h??location.hash.slice(1);
+  if(h==='sell'||h==='buy')return form(h);
+  if(h==='about'){$('home').hidden=true;$('apt').hidden=true;$('form').hidden=true;$('about').hidden=false;$('band').hidden=false;hooks.length=0;scrollTo(0,0);return}
+  if(A.some(a=>a.id===h))return apt(h);
+  $('apt').hidden=true;$('about').hidden=true;$('form').hidden=true;$('home').hidden=false;$('band').hidden=false;cur='';hooks.length=0;home();if(goAfter){const g=goAfter;goAfter='';requestAnimationFrame(()=>$(g).scrollIntoView())}
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-fd],[data-search],[data-sclose],[data-sd],[data-pick],[data-py],[data-dong],[data-hero],[data-hstep],[data-apt],[data-go],[data-home],[data-about],[data-form],[data-v],[data-area]');if(!t)return;
+  if(t.dataset.fd){fDong(t.dataset.fd);return}
+  if(t.dataset.search!==undefined){sOpen(t.dataset.search);return}
+  if(t.dataset.sclose!==undefined){sClose();return}
+  if(t.dataset.sd){sDong=sDong===t.dataset.sd?'':t.dataset.sd;sRender();return}
+  if(t.dataset.pick){sClose();location.hash=t.dataset.pick;return}
+  if(t.dataset.py){py=t.dataset.py;board();return}
+  if(t.dataset.dong){dong=t.dataset.dong;board();return}
+  if(t.dataset.hero){heroShow(+t.dataset.hero);return}
+  if(t.dataset.hstep){heroShow(heroI+ +t.dataset.hstep);return}
+  if(t.dataset.form){location.hash=t.dataset.form;return}
+  if(t.dataset.about!==undefined){location.hash='about';return}
+  if(t.dataset.apt){location.hash=t.dataset.apt;return}
+  if(t.dataset.home!==undefined){location.hash='';return}
+  if(t.dataset.go){if(!$('home').hidden)$(t.dataset.go).scrollIntoView({behavior:'smooth'});else{goAfter=t.dataset.go;location.hash=''}return}
+  const a=A.find(x=>x.id===location.hash.slice(1));if(!a)return;
+  if(t.dataset.area){st.a=t.dataset.area}else if(t.parentElement.id==='segType'){st.t=t.dataset.v;st.a=null}else if(t.parentElement.id==='segRange')st.r=t.dataset.v;else st.u=t.dataset.v;
+  render(a);
+});
+addEventListener('hashchange',()=>route());
+$('heroCard').addEventListener('pointerenter',()=>heroHold=true);$('heroCard').addEventListener('pointerleave',()=>heroHold=false);
+fetch('data.json').then(r=>r.json()).then(j=>{D=j.apts||j;A.forEach(a=>a.k=(D[a.id]||[]).length?a.id:null);route()});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

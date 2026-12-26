@@ -1,0 +1,23 @@
+name: 관심 키워드 갱신
+# 매달 1일 아침 9시 13분(한국시간)에 네이버 검색광고 자료를 받는다.
+on:
+  schedule:
+    - cron: '13 0 1 * *'
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency: {group: data}
+jobs:
+  keywords:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 keywords.py
+        env:
+          NAVER_CUSTOMER_ID: '${{ secrets.NAVER_CUSTOMER_ID }}'
+          NAVER_ACCESS_LICENSE: '${{ secrets.NAVER_ACCESS_LICENSE }}'
+          NAVER_SECRET_KEY: '${{ secrets.NAVER_SECRET_KEY }}'
+      - run: |
+          git config user.name gdaptlab-bot
+          git config user.email gdaptlab-bot@users.noreply.github.com
+          git add data docs
+          git diff --cached --quiet || (git commit -m "관심 키워드 갱신" && git pull --rebase && git push)

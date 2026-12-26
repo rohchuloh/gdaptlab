@@ -1,0 +1,21 @@
+[
+ {"id":"kolon","name":"코오롱1차","dong":"성내동","exact":["코오롱(1차)"]},
+ {"id":"epyeon1","name":"성내이편한세상1차","dong":"성내동","exact":["성내1차e-편한세상"]},
+ {"id":"epyeon2","name":"성내이편한세상2차","dong":"성내동","has":[["편한세상","2차"]]},
+ {"id":"samsung","name":"성내삼성","dong":"성내동","exact":["성내동삼성아파트"]},
+ {"id":"hanyang","name":"성내올림픽파크한양수자인","dong":"성내동","exact":["올림픽파크한양수자인"]},
+ {"id":"palace","name":"래미안강동팰리스","dong":"천호동","exact":["래미안강동팰리스"]},
+ {"id":"taeyoung","name":"천호태영","dong":"천호동","exact":["천호태영아파트"]},
+ {"id":"cheonhosamsung","name":"천호삼성","dong":"천호동","exact":["천호동삼성아파트"]},
+ {"id":"millennial","name":"강동밀레니얼중흥S클래스","dong":"천호동","has":[["밀레니얼"]]},
+ {"id":"centralcity","name":"더샵강동센트럴시티","dong":"천호동","has":[["센트럴시티"]]},
+ {"id":"foreon","name":"올림픽파크포레온","dong":"둔촌동","has":[["포레온"]]},
+ {"id":"prior","name":"프라이어팰리스","dong":"암사동","has":[["프라이어"]]},
+ {"id":"lottecastle","name":"강동롯데캐슬퍼스트","dong":"암사동","has":[["롯데캐슬퍼스트"]]},
+ {"id":"sunsa","name":"선사현대","dong":"암사동","has":[["선사현대"]]},
+ {"id":"hillstate","name":"고덕래미안힐스테이트","dong":"고덕동","has":[["래미안힐스테이트"]]},
+ {"id":"ipark","name":"고덕아이파크","dong":"고덕동","has":[["아이파크"]]},
+ {"id":"gracium","name":"고덕그라시움","dong":"고덕동","has":[["그라시움"]]},
+ {"id":"solvenue","name":"래미안솔베뉴","dong":"명일동","has":[["솔베뉴"]]},
+ {"id":"arteon","name":"고덕아르테온","dong":"상일동","has":[["아르테온"]]}
+]
