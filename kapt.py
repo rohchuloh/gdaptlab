@@ -59,9 +59,7 @@ def summary(v):
     if line:
         st=', '.join(x.strip()+('' if x.strip().endswith('역') else '역') for x in st.split(',') if x.strip() and '지하철' not in x)
         o['tr']=' '.join(x for x in (line,st,('도보 '+tm.replace('이내',' 이내')) if tm else '') if x)
-    m60,m85,m135,m136=(num(b.get(k)) for k in ('kaptMparea60','kaptMparea85','kaptMparea135','kaptMparea136'))
-    if h and m60+m85 and (m60+m85+m135+m136==h or (m135==m136 and m60+m85+m136==h)):
-        o['pz']=f'60㎡ 이하 {m60:,} / 60~85㎡ {m85:,} / 85㎡ 초과 {h-m60-m85:,}'
+    # 면적별 세대수(kaptMparea)는 관리비 부과면적 기준이라 전용면적과 달라 평형 구성에는 쓰지 않는다
     o['code']=v['code']
     return o
 clean=lambda x:re.sub(r'[\s()\-·]','',x or '')
