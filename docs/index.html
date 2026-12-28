@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>강동아파트랩 | 강동구 아파트 실거래가·시세 흐름</title>
 <meta name="description" content="강동구 19개 대표 아파트 단지의 실거래가와 10년 시세 흐름, 거래량, 관심 키워드를 매일 정리합니다. 성내·천호·둔촌·암사·고덕·명일·상일동 시세를 한눈에.">
-<link rel="canonical" href="https://www.gdaptlab.com/">
+<link rel="canonical" href="https://gangdongaptlab.com/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0b4a47">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="강동아파트랩">
 <meta property="og:title" content="강동아파트랩 | 강동구 아파트 실거래가·시세 흐름">
 <meta property="og:description" content="강동구 19개 대표 아파트 단지의 실거래가와 10년 시세 흐름, 거래량, 관심 키워드를 매일 정리합니다. 성내·천호·둔촌·암사·고덕·명일·상일동 시세를 한눈에.">
-<meta property="og:url" content="https://www.gdaptlab.com/">
-<meta property="og:image" content="https://www.gdaptlab.com/og.png">
+<meta property="og:url" content="https://gangdongaptlab.com/">
+<meta property="og:image" content="https://gangdongaptlab.com/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
@@ -109,6 +109,24 @@ td .na{color:var(--sub);font-weight:400}
   <div class="dtabs" id="dtabs" role="group" aria-label="동 선택"></div>
   <div class="scroll"><table><thead><tr><th>단지</th><th>동</th><th>전용</th><th>최근 매매</th><th>계약일</th><th>직전 대비</th></tr></thead><tbody id="todayRows"></tbody></table></div>
 </div></section>
+<style>
+#market .mk{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 20px 12px;margin-top:16px}
+#market .lgd{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;font-weight:600;margin-bottom:6px}
+#market .lgd i{display:inline-block;width:14px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+#market .lgd i.v{height:10px;width:12px;border-radius:2px}
+#mkSvg{width:100%;display:block}
+</style>
+<section class="sec" id="market"><div class="in">
+  <h2>강동 아파트 시장 흐름</h2>
+  <p>19개 대표단지 국민평형의 가격 흐름과 강동구 전체 거래량을 함께 보여드립니다. 버튼으로 두 가지 방식을 바꿔 볼 수 있습니다.</p>
+  <div class="gate" data-what="강동 아파트 시장 흐름"><div class="mk">
+    <div class="seg" id="segMk" role="group" aria-label="그래프 보기 방식" style="margin-bottom:12px;display:inline-flex"><button data-mk="i" aria-pressed="true">시세 흐름 (2017년=100)</button><button data-mk="p" aria-pressed="false">실제 거래가 (중간값)</button></div>
+    <div class="lgd"><span><i style="background:#0f6e6a"></i><b id="lg59">59㎡ 시세 흐름</b></span><span><i style="background:#ff5f45"></i><b id="lg84">84㎡ 시세 흐름</b></span><span><i class="v" style="background:#9cc7c3"></i>강동구 전체 아파트 매매 건수</span></div>
+    <svg id="mkSvg" height="400" role="img" aria-label="강동 아파트 연간 매매가와 거래량"></svg>
+  </div></div>
+  <p class="note" id="mkNote" style="margin-top:10px"></p>
+  <p class="note" style="margin-top:4px">ⓒ 강동아파트랩 · 이 그래프와 지수를 인용할 때는 출처(강동아파트랩 gangdongaptlab.com)를 밝혀 주세요.</p>
+</div></section>
 
 <style>
 #trend{background:var(--soft)}
@@ -127,10 +145,10 @@ td .na{color:var(--sub);font-weight:400}
 <section class="sec" id="trend"><div class="in">
   <h2>관심 키워드<span class="tbadge">예시 화면</span></h2>
   <p>이번 달 강동 사람들이 주목한 키워드입니다. 네이버 검색 자료로 관심이 어디로 움직이는지 매달 1일 새로 보여드립니다.</p>
-  <div class="tr">
+  <div class="gate" data-what="관심 키워드"><div class="tr">
     <div class="cloud" id="cloud" aria-label="강동구 아파트 연관 검색어"></div>
     <div class="rank"><h3>급상승 키워드 TOP 5 <small>지난달 대비</small></h3><ol id="riseL"></ol><div class="sub"><h4>검색량 순위 TOP 5</h4><ol id="rankL"></ol></div></div>
-  </div>
+  </div></div>
   <p class="note" style="margin-top:10px">예시 화면: 네이버 검색광고 API 연결 전이라 키워드와 순위는 실제 자료가 아니며, 증가율은 연결 후 표시됩니다. 검색량이 적은 키워드는 급상승 순위에서 제외합니다.</p>
 </div></section>
 
@@ -353,11 +371,21 @@ td .na{color:var(--sub);font-weight:400}
     </form>
     <div class="done" id="fDone" hidden><h2 id="fDoneH">신청이 접수되었습니다</h2><p style="margin-top:10px" id="fDoneP">연구소장이 확인 후 남겨 주신 연락처로 전화드립니다. 급하시면 02-554-7114로 연락 주세요.</p><button class="btn o" style="margin-top:18px" data-home>처음으로</button></div>
   </div></section>
+<style>
+.gate{position:relative}
+.gate.lock>*:not(.gov){filter:blur(7px);pointer-events:none;user-select:none}
+.gov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:5;padding:16px}
+.gov .box{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 40px rgba(0,0,0,.12);padding:26px 24px;max-width:420px;text-align:center}
+.gov h3{font-size:19px;margin:0 0 8px}.gov p{font-size:14px;color:var(--sub);margin:0 0 16px;line-height:1.6}
+.gov .kk{display:inline-flex;align-items:center;gap:8px;background:#fee500;color:#191919;font-weight:800;border:0;border-radius:12px;padding:13px 20px;font-size:16px;cursor:pointer;text-decoration:none}
+.gov .al{display:block;margin:12px auto 0;background:none;border:0;color:var(--sub);font-size:13px;text-decoration:underline;cursor:pointer}
+</style>
 </main>
 
 <main id="apt" hidden>
   <section class="ah"><div class="in"><button class="back" data-home>← 전체 단지</button><h1 id="aName"></h1><p id="aMeta"></p><div class="info" id="aInfo"></div></div></section>
   <section class="sec" style="padding-top:8px"><div class="in">
+    <div class="gate" data-what="단지별 시세·거래량 그래프">
     <div class="ctl">
       <div class="seg" id="segType" role="group" aria-label="거래 유형"><button data-v="S">매매</button><button data-v="J">전세</button><button data-v="M">월세</button></div>
       <div class="seg" id="segUnit" role="group" aria-label="기간 단위"><button data-v="m">월</button><button data-v="q">분기</button><button data-v="y">연도</button></div>
@@ -366,6 +394,7 @@ td .na{color:var(--sub);font-weight:400}
     <div class="areas" id="areas" role="group" aria-label="전용면적"></div>
     <div id="charts"></div>
     <p class="note" id="chartNote"></p>
+    </div>
 
     <div id="aVid" hidden><h2 style="margin-top:48px;font-size:24px">이 단지 시황브리핑</h2>
     <div class="vids" id="aVidList" style="margin-top:16px;grid-template-columns:repeat(auto-fill,minmax(0,240px))"></div></div>
@@ -396,7 +425,9 @@ footer b{color:#fff}
   <b>강동아파트랩</b> · 운영 청년공인중개사사무소 강동점 · 대표 노철오 · 등록번호 11740-2017-00256<br>
   서울시 강동구 성내동 196-8, 코오롱상가 103호 · <a href="tel:0225547114">02-554-7114</a> · <button class="lnk" data-visit>오시는 길</button><br>
   출처: 실거래가 국토교통부(공공데이터포털) · 단지 정보 공동주택관리정보시스템(K-apt) · 관심 키워드 네이버 검색광고. <span id="asof"></span> 계약 후 30일 안에 신고하므로 최근 거래는 늦게 나타날 수 있습니다. 해제된 거래는 제외합니다.
+  <div class="cpy"><b>저작권 안내</b> 이 사이트의 그래프·지수·분석·문구 등 콘텐츠의 저작권은 강동아파트랩에 있습니다. 인용하실 때는 반드시 출처(<b>강동아파트랩 gangdongaptlab.com</b>)를 밝혀 주세요. 출처 없이 복제·가공·배포하거나 상업적으로 이용하는 경우 저작권법에 따라 법적 책임을 물을 수 있습니다. 원자료인 국토교통부 실거래가 등 공공데이터는 해당 기관의 이용 조건에 따릅니다.<br>© 2026 강동아파트랩. All rights reserved.</div>
 </div></footer>
+<style>footer .cpy{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.15);font-size:12px;line-height:1.7;opacity:.85}</style>
 
 <script>
 {
@@ -505,6 +536,37 @@ function fDong(d){fd=d;
   $('dquick').innerHTML=DONGS.map(x=>`<button data-fd="${x}" aria-pressed="${x===d}">${x} <span class="note">${A.filter(a=>a.d===x).length}</span></button>`).join('');
   $('fgrid').innerHTML=A.filter(a=>a.d===d).map(a=>{const s=a.k?D[a.k].find(r=>r[0]==='S'):null,f=INFO[a.id]||{};
     return `<button class="apt" data-apt="${a.id}"><b>${a.n}</b><div class="v">${f.h?f.h.toLocaleString()+'세대 · ':''}${f.y?f.y.slice(0,4)+'년 입주':''}</div><div class="v">${s?`최근 매매 <strong>${won(s[4])}</strong> · ${sq(s[2])}`:'실거래 자료 연결 예정'}</div></button>`}).join('');}
+// 강동 시장 흐름(연간) 그래프
+let MKV='i';
+const MKN={i:'시세 흐름: 2017년 시세를 100으로 놓고, 해마다 같은 단지끼리 가격이 얼마나 올랐는지 이어서 계산했습니다. 240이면 2017년보다 2.4배입니다. 새 아파트가 생겨도 숫자가 부풀려지지 않아 기존 단지의 실제 가격 변화를 보여줍니다.',p:'실제 거래가: 그해 19개 대표단지에서 거래된 59㎡·84㎡ 매매가의 가운데 값(중간값)입니다. 포레온 같은 신축이 거래되기 시작하면 그 가격도 함께 반영돼, 지금 강동에서 거래되는 국민평형의 가격 수준을 보여줍니다.'};
+function drawMarket(){const m=window.MK,svg=document.getElementById('mkSvg');if(!m||!svg)return;const P=MKV==='p';
+  const W=svg.clientWidth||900,L=58,R=58,T=16,PH=230,G=34,VH=110,H=T+PH+G+VH+28;svg.setAttribute('height',H);
+  const n=m.years.length,bw=Math.max(8,Math.min(46,(W-L-R)/n*.55)),pad=bw/2+6,x=i=>L+pad+(W-L-R-2*pad)*(n===1?.5:i/(n-1));
+  const S=P?['p59','p84']:['i59','i84'],U=P?50000:50,ps=[...m[S[0]],...m[S[1]]].filter(v=>v),lo=Math.max(0,Math.floor(Math.min(...ps)/U)*U),hi=Math.ceil(Math.max(...ps)/U)*U,steps=(hi-lo)/U;
+  const py=v=>T+PH-(v-lo)/(hi-lo)*PH,vmax=Math.max(...m.vol),vy=v=>T+PH+G+VH-v/vmax*VH;let o='';
+  for(let k=0;k<=steps;k++){const v=lo+U*k,yy=py(v);o+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="var(--line)"/><text x="${L-8}" y="${yy+4}" text-anchor="end" font-size="11" fill="var(--sub)">${P?ax(v):v}</text>`}
+  [0,vmax/2,vmax].forEach(v=>{const yy=vy(v);o+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="var(--line)" stroke-dasharray="2 3"/><text x="${W-R+8}" y="${yy+4}" font-size="11" fill="var(--sub)">${Math.round(v).toLocaleString()}건</text>`});
+  m.vol.forEach((v,i)=>{o+=`<rect x="${x(i)-bw/2}" y="${vy(v)}" width="${bw}" height="${T+PH+G+VH-vy(v)}" rx="3" fill="#9cc7c3"><title>${m.years[i]}년 강동구 아파트 매매 ${v.toLocaleString()}건</title></rect>`;
+    o+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--sub)">${W<600?"'"+m.years[i].slice(2):m.years[i]}</text>`});
+  [[S[0],P?'n59':'c59','#0f6e6a','59㎡'],[S[1],P?'n84':'c84','#ff5f45','84㎡']].forEach(([k,nk,c,lb])=>{const pts=m[k].map((v,i)=>v?[x(i),py(v),v,i]:null).filter(Boolean);
+    o+=`<polyline fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round" points="${pts.map(p=>p[0]+','+p[1]).join(' ')}"/>`;
+    pts.forEach(([a,b,v,i])=>{o+=`<circle cx="${a}" cy="${b}" r="4.5" fill="#fff" stroke="${c}" stroke-width="2.5"><title>${P?`${m.years[i]}년 ${lb} 중간값 ${won(v)} (${m[nk][i]}건)`:`${m.years[i]}년 ${lb} ${v} (2017년의 ${(v/100).toFixed(2)}배 · 비교 단지 ${m[nk][i]}곳)`}</title></circle>`});
+    const l=pts[pts.length-1],up=k===S[0]?m[S[0]][n-1]>=m[S[1]][n-1]:m[S[1]][n-1]>m[S[0]][n-1];if(l)o+=`<text x="${l[0]}" y="${up?l[1]-12:l[1]+22}" text-anchor="middle" font-size="12" font-weight="700" fill="${c}">${lb} ${P?won(l[2]):(l[2]/100).toFixed(1)+'배'}</text>`});
+  svg.innerHTML=o;
+  document.getElementById('lg59').textContent=P?'59㎡ 매매 중간값':'59㎡ 시세 흐름';document.getElementById('lg84').textContent=P?'84㎡ 매매 중간값':'84㎡ 시세 흐름';
+  const y=m.years,last=y[y.length-1];document.getElementById('mkNote').textContent=MKN[MKV]+` 거래량: 강동구 전체 아파트 매매 신고 건수(해제 거래 제외). ${last}년은 계약 후 30일 신고 기한 때문에 최근 거래가 아직 덜 반영됐습니다.`}
+addEventListener('resize',drawMarket);
+document.getElementById('segMk').addEventListener('click',e=>{const b=e.target.closest('[data-mk]');if(!b)return;MKV=b.dataset.mk;
+  document.querySelectorAll('#segMk button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawMarket()});
+// 가공 정보 잠금: 카카오톡 채널 친구 추가 후 열림(간편 방식, 같은 브라우저에 기억)
+const KK='https://pf.kakao.com/_dEyqC/friend';
+const kkOpen=()=>{try{return localStorage.getItem('gdlab_kk')==='1'}catch(e){return false}};
+function kkUnlock(){try{localStorage.setItem('gdlab_kk','1')}catch(e){}window.KKOK=true;gateAll();requestAnimationFrame(()=>{drawMarket();if(location.hash&&!/^#(about|visit|sell|buy)$/.test(location.hash))route()})}
+function gateAll(){const ok=window.KKOK||kkOpen();document.querySelectorAll('.gate').forEach(g=>{g.classList.toggle('lock',!ok);let o=g.querySelector(':scope>.gov');
+  if(ok){if(o)o.remove();return}
+  if(!o){o=document.createElement('div');o.className='gov';o.innerHTML=`<div class="box"><h3>${g.dataset.what}<br>카카오톡 채널 친구 전용 자료입니다</h3><p>강동아파트랩이 실거래 자료를 가공해 만든 분석 자료입니다. 채널 친구가 되시면 매달 강동 시황 소식도 받아보실 수 있습니다.</p><a class="kk" href="${KK}" target="_blank" rel="noopener">💬 채널 친구 추가하고 보기</a><button class="al" type="button">이미 친구예요</button></div>`;
+    o.querySelector('.kk').addEventListener('click',()=>setTimeout(kkUnlock,300));o.querySelector('.al').addEventListener('click',kkUnlock);g.appendChild(o)}})}
+gateAll();
 function home(){
   const all=Object.values(D).flat();const lo=all.reduce((m,r)=>r[1]<m?r[1]:m,'9'),hi=all.reduce((m,r)=>r[1]>m?r[1]:m,'0');
   $('asof').textContent=`${hi.replace(/-/g,'.')} 계약분까지 반영.`;
@@ -667,7 +729,7 @@ document.addEventListener('click',e=>{
 });
 addEventListener('hashchange',()=>route());
 $('heroCard').addEventListener('pointerenter',()=>heroHold=true);$('heroCard').addEventListener('pointerleave',()=>heroHold=false);
-getJSON('data.json',{}).then(j=>{D=j.apts||j;A.forEach(a=>a.k=(D[a.id]||[]).length?a.id:null);route()});
+getJSON('data.json',{}).then(j=>{window.MK=j.market;if(j.market){requestAnimationFrame(drawMarket)}else document.getElementById('market').hidden=true;D=j.apts||j;A.forEach(a=>a.k=(D[a.id]||[]).length?a.id:null);route()});
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
