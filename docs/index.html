@@ -50,6 +50,7 @@ a{color:inherit}button{font:inherit;color:inherit}.in{max-width:1180px;margin:au
 .nav button:hover{background:var(--soft)}.nav .btn{min-height:40px;padding:0 16px;background:var(--coral);color:#fff;border-radius:999px}.nav .btn:hover{background:var(--coral)}
 @media(max-width:720px){.nav .t{display:none}}
 .nav .sicon{width:44px;padding:0;display:grid;place-items:center;color:var(--teal)}.nav .sicon svg{width:24px;height:24px}@media(min-width:721px){.nav .sicon{display:none}}
+@media(max-width:400px){.hd .in{gap:8px}.nav{flex-wrap:nowrap}.nav .sicon{width:40px}.nav .btn{padding:0 13px;white-space:nowrap}}
 </style>
 <header class="hd"><div class="in">
   <a class="logo" href="#" aria-label="강동아파트랩 처음으로"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="17" cy="17" r="13" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M26.5 26.5 37 37" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><rect x="10" y="15" width="4" height="9" fill="#ff5f45"/><rect x="15.5" y="11" width="4" height="13" fill="currentColor"/><rect x="21" y="13" width="4" height="11" fill="currentColor"/><path d="M8 21 14 15.5 18 18.5 26 10" fill="none" stroke="#ff5f45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lt"><b>강동아파트랩</b><small>GANGDONG APT LAB</small></span></a>
@@ -101,6 +102,11 @@ th{font-size:13px;color:var(--sub);font-weight:600}td.p{font-weight:700}
 .up{color:var(--coral);font-weight:700}.dn{color:#2f7fd6;font-weight:700}.eq{color:var(--sub)}
 .dtabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}.dtabs button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:40px;padding:0 14px;cursor:pointer;font-weight:600;font-size:14px}.dtabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 td .na{color:var(--sub);font-weight:400}
+/* 휴대폰: 시세판을 두 줄로 보여 가격이 잘리지 않게 한다 */
+@media(max-width:640px){#today thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#today table,#today tbody{display:block}
+#today tbody tr{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;column-gap:8px;row-gap:3px;align-items:baseline;padding:13px 2px;border-bottom:1px solid var(--line)}
+#today tbody td{border:0;padding:0;font-size:13px;color:var(--sub)}#today tbody td:nth-child(1){grid-area:1/1/2/4;font-size:16px;color:var(--ink);white-space:normal}#today tbody td:nth-child(4){grid-area:1/4;text-align:right;font-size:17px;color:var(--ink)}
+#today tbody td:nth-child(2){grid-area:2/1}#today tbody td:nth-child(3){grid-area:2/2}#today tbody td:nth-child(5){grid-area:2/3}#today tbody td:nth-child(6){grid-area:2/4;text-align:right}#today tbody td[colspan]{grid-area:1/1/2/5;white-space:normal}}
 .lnk{background:none;border:0;padding:0;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
 </style>
 <section class="sec" id="today"><div class="in">
@@ -139,16 +145,17 @@ td .na{color:var(--sub);font-weight:400}
 .rank h3{font-size:16px;margin-bottom:12px}
 .rank ol{list-style:none;margin:0;padding:0}.rank li{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);font-size:17px;font-weight:600}
 .rank li:last-child{border:0}.rank li b{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--teal);font-size:15px}
-.rank li:first-child b{background:var(--coral);color:#fff}.rank h3 small{font-size:12px;color:var(--sub);font-weight:600;margin-left:4px}.rank li em.up{color:var(--coral)}.rank .sub{margin-top:18px;padding-top:14px;border-top:2px solid var(--line)}.rank .sub h4{font-size:13px;color:var(--sub);margin:0 0 4px}.rank .sub li{font-size:14px;padding:7px 0;gap:10px;border:0;font-weight:500}.rank .sub li b{width:22px;height:22px;font-size:12px;background:none!important;color:var(--sub)!important}.rank li em{margin-left:auto;font-style:normal;font-size:13px;font-weight:700}
+.rank li:first-child b{background:var(--coral);color:#fff}.rank h3 small{font-size:12px;color:var(--sub);font-weight:600;margin-left:4px}.rank li em.up{color:var(--coral)}.rank .sub{margin-top:18px;padding-top:14px;border-top:2px solid var(--line)}.rank .sub h4{font-size:13px;color:var(--sub);margin:0 0 4px}.rank .sub li{font-size:14px;padding:7px 0;gap:10px;border:0;font-weight:500}.rank .sub li b{width:22px;height:22px;font-size:12px;background:none!important;color:var(--sub)!important}.rank li em{margin-left:auto;white-space:nowrap;flex:none;font-style:normal;font-size:13px;font-weight:700}
 .tbadge{display:inline-block;font-size:12px;font-weight:700;color:var(--coral);border:1px solid var(--coral);border-radius:99px;padding:2px 10px;margin-left:8px;vertical-align:middle}
 @media(max-width:860px){.tr{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.cloud{padding:24px 16px}.cloud span.h{font-size:34px!important}}
 </style>
 <section class="sec" id="trend"><div class="in">
   <h2>관심 키워드<span class="tbadge">예시 화면</span></h2>
-  <p>이번 달 강동 사람들이 주목한 키워드입니다. 네이버 검색 자료로 관심이 어디로 움직이는지 매달 1일 새로 보여드립니다.</p>
+  <p>요즘 강동 사람들이 주목하는 키워드입니다. 네이버 검색 자료로 관심이 어디로 움직이는지 매주 월요일 새로 보여드립니다.</p>
   <div class="gate" data-what="관심 키워드"><div class="tr">
     <div class="cloud" id="cloud" aria-label="강동구 아파트 연관 검색어"></div>
-    <div class="rank"><h3>급상승 키워드 TOP 5 <small>지난달 대비</small></h3><ol id="riseL"></ol><div class="sub"><h4>검색량 순위 TOP 5</h4><ol id="rankL"></ol></div></div>
+    <div class="rank"><h3>급상승 키워드 TOP 5 <small>2주 전 대비</small></h3><ol id="riseL"></ol><div class="sub"><h4>검색량 순위 TOP 5</h4><ol id="rankL"></ol></div></div>
   </div></div>
   <p class="note" style="margin-top:10px">예시 화면: 네이버 검색광고 API 연결 전이라 키워드와 순위는 실제 자료가 아니며, 증가율은 연결 후 표시됩니다. 검색량이 적은 키워드는 급상승 순위에서 제외합니다.</p>
 </div></section>
@@ -275,7 +282,7 @@ td .na{color:var(--sub);font-weight:400}
       <img class="photo" src="director.jpg" alt="강동아파트랩 연구소장 노철오" width="600" height="800">
       <div>
         <h3>학력</h3><ul><li><b>2025</b><span>강원대학교 일반대학원 부동산학 박사과정 수료</span></li><li><b>2013</b><span>건국대학교 부동산대학원 석사 졸업</span></li><li><b>2001</b><span>경희대학교 졸업</span></li></ul>
-        <h3>현직</h3><ul><li><b>현재</b><span>강동아파트랩 연구소장</span></li><li><b>현재</b><span>청년공인중개사사무소 강동점 대표 공인중개사 (강동역 3번 출구)</span></li><li><b>현업</b><span>부동산 업무 20년 이상, 상담 3,000건 이상</span></li></ul>
+        <h3>현직</h3><ul><li><b>현재</b><span>강동아파트랩 연구소장</span></li><li><b>현재</b><span>청년공인중개사사무소 대표 공인중개사 (강동역 3번 출구)</span></li><li><b>현업</b><span>부동산 업무 20년 이상, 상담 3,000건 이상</span></li></ul>
         <h3>경력</h3><ul><li><b>2010~</b><span>중앙일보 부동산자문위원 16년 (재산리모델링 자문)</span></li></ul>
         <h3>수상</h3><ul><li><b>2026</b><span>대한부동산학회 우수논문상 (제11회 부동산 산업의날 기념 2026 추계학술대회)</span></li><li><b>2026</b><span>대한부동산학회 학술상</span></li><li><b>2025</b><span>한국공인중개사협회 서울시 남부회 표창</span></li><li><b>2022</b><span>강동구청장 표창</span></li></ul>
         <h3>연구</h3><ul><li><b>2025~26</b><span>대한부동산학회지 논문 게재 2편</span></li><li><b>석사논문</b><span>「은퇴가구의 자산구조 특징에 관한 연구」 (건국대학교 석사학위논문)</span></li></ul>
@@ -423,7 +430,7 @@ footer b{color:#fff}
   <div class="bs"><button class="btn" data-form="sell">매물 내놓기</button><button class="btn o" data-form="buy">매수 희망</button><a class="btn o" href="https://pf.kakao.com/_dEyqC/chat">카카오톡 상담</a></div>
 </div></section>
 <footer><div class="in">
-  <b>강동아파트랩</b> · 운영 청년공인중개사사무소 강동점 · 대표 노철오 · 등록번호 11740-2017-00256<br>
+  <b>강동아파트랩</b> · 운영 청년공인중개사사무소 · 대표 노철오 · 등록번호 11740-2017-00256<br>
   서울시 강동구 성내동 196-8, 코오롱상가 103호 · <a href="tel:0225547114">02-554-7114</a> · <button class="lnk" data-visit>오시는 길</button><br>
   출처: 실거래가 국토교통부(공공데이터포털) · 단지 정보 공동주택관리정보시스템(K-apt) · 관심 키워드 네이버 검색광고. <span id="asof"></span> 계약 후 30일 안에 신고하므로 최근 거래는 늦게 나타날 수 있습니다. 해제된 거래는 제외합니다.
   <div class="cpy"><b>저작권 안내</b> 이 사이트의 그래프·지수·분석·문구 등 콘텐츠의 저작권은 강동아파트랩에 있습니다. 인용하실 때는 반드시 출처(<b>강동아파트랩 gangdongaptlab.com</b>)를 밝혀 주세요. 출처 없이 복제·가공·배포하거나 상업적으로 이용하는 경우 저작권법에 따라 법적 책임을 물을 수 있습니다. 원자료인 국토교통부 실거래가 등 공공데이터는 해당 기관의 이용 조건에 따릅니다.<br>© 2026 강동아파트랩. All rights reserved.</div>
@@ -457,10 +464,10 @@ getJSON('trend.json',null).then(t=>{if(!t)return;
   const R={};t.cloud.forEach(([k],i)=>R[k]=i),lv=k=>{const i=R[k];return i<1?5:i<3?4:i<8?3:i<16?2:1};
   const ord=[];t.cloud.forEach((x,i)=>i%2?ord.push(x):ord.unshift(x));const sz=[0,16,20,26,34,46];
   document.getElementById('cloud').innerHTML=ord.map(([k,n])=>{const w=lv(k);return `<span class="${w>=5?'h':w<=1?'l':''}" style="font-size:${sz[w]}px" title="월간 검색 ${n.toLocaleString()}회">${k}</span>`}).join('');
-  document.getElementById('riseL').innerHTML=t.rise.length?t.rise.map(([k,p],i)=>`<li><b>${i+1}</b>${k}<em class="up">▲ ${p}%</em></li>`).join(''):`<li class="na" style="font-size:14px;color:var(--sub);font-weight:500">${t.hasPrev?'지난달보다 크게 늘어난 키워드가 없습니다.':'두 달치 자료가 쌓이는 다음 달부터 표시됩니다.'}</li>`;
+  document.getElementById('riseL').innerHTML=t.rise.length?t.rise.map(([k,p],i)=>`<li><b>${i+1}</b>${k}<em class="up">▲ ${p}%</em></li>`).join(''):`<li class="na" style="font-size:14px;color:var(--sub);font-weight:500">${t.hasPrev?'2주 전보다 늘어난 키워드가 없습니다.':'비교할 자료가 쌓이는 중입니다. 2027년 1월 11일부터 매주 표시됩니다.'}</li>`;
   document.getElementById('rankL').innerHTML=t.top.map(([k],i)=>`<li><b>${i+1}</b>${k}</li>`).join('');
-  const m=t.month.split('-');document.querySelector('#trend .tbadge').textContent=`${m[0]}년 ${+m[1]}월`;
-  document.querySelector('#trend .note').textContent='출처: 네이버 검색광고 키워드 도구, 최근 한 달 PC·모바일 검색수. 검색량이 적은 키워드는 급상승 순위에서 제외합니다.';
+  const m=(t.date||t.month).split('-');document.querySelector('#trend .tbadge').textContent=m[2]?`${+m[1]}월 ${+m[2]}일 기준`:`${m[0]}년 ${+m[1]}월`;
+  document.querySelector('#trend .note').textContent='출처: 네이버 검색광고 키워드 도구, 최근 한 달 PC·모바일 검색수. 급상승은 2주 전에 조사한 최근 한 달 검색수와 비교한 값입니다. 검색량이 적은 키워드는 급상승 순위에서 제외합니다.';
 }).catch(()=>{});
 // 영어 이름을 한글 이름 폭에 정확히 맞춘다
 function fitLogo(){const b=document.querySelector('.logo .lt b'),m=document.querySelector('.logo .lt small');if(!b||!m)return;

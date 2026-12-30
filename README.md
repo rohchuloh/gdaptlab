@@ -5,7 +5,7 @@
 ## 자동으로 하는 일
 - **매일 아침 6시 7분** `collect.py`: 국토부 실거래가에서 강동구 **전체** 아파트 매매·전월세를 월별로 받아 `data/raw/`에 영구 보관합니다. 처음 한 번은 2017년 1월부터 10년치를 받습니다. 지난 자료는 지우지 않습니다.
 - 이어서 `make_data.py`: 19개 대표단지를 골라 사이트용 `docs/data.json`을 만들고, 단지 이름 확인용 `docs/check.txt`, 강동구 전체 단지 목록 `data/names.txt`를 만듭니다.
-- **매달 1일 아침 9시 13분** `keywords.py`: 네이버 검색광고 키워드 도구에서 관심 키워드 검색수를 받아 `data/keywords/`에 쌓고 `docs/trend.json`을 만듭니다.
+- **매주 월요일 아침 9시 13분** `keywords.py`: 네이버 검색광고 키워드 도구에서 관심 키워드 검색수를 받아 `data/keywords/`에 쌓고 `docs/trend.json`을 만듭니다.
 
 ## 처음 한 번 설정
 1. Settings → Secrets and variables → Actions 에 비밀값 등록

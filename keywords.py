@@ -1,8 +1,9 @@
 """네이버 검색광고 키워드 도구로 강동 아파트 관련 키워드의 최근 한 달 검색수를 받아
-data/keywords/YYYY-MM.json 에 쌓고, 사이트용 docs/trend.json 을 만든다. 매달 1일 실행.
+data/keywords/YYYY-MM-DD.json 에 쌓고, 사이트용 docs/trend.json 을 만든다. 매주 월요일 실행.
+급상승은 2주 전(12일 이상 지난 자료 중 14일에 가장 가까운 것)과 비교한다.
 키는 환경변수 NAVER_CUSTOMER_ID, NAVER_ACCESS_LICENSE, NAVER_SECRET_KEY 로만 받는다."""
 import os,sys,json,time,hmac,hashlib,base64,urllib.request,urllib.parse
-from datetime import datetime,timezone,timedelta
+from datetime import date,datetime,timezone,timedelta
 from pathlib import Path
 ROOT=Path(__file__).parent; KW=ROOT/'data'/'keywords'; OUT=ROOT/'docs'; NOW=datetime.now(timezone(timedelta(hours=9)))
 CFG=json.loads((ROOT/'keywords.json').read_text('utf-8'))
@@ -49,9 +50,12 @@ def keep(d):
             out[k]=dict(v,g=group(k,seeds))
     return out
 
-def trend(month):
-    files=sorted(KW.glob('*.json')); cur=keep(json.loads((KW/f'{month}.json').read_text('utf-8'))['keywords'])
-    prev=keep(json.loads(files[-2].read_text('utf-8'))['keywords']) if len(files)>=2 and files[-1].stem==month else None
+def trend():
+    snaps=sorted(((date.fromisoformat(j['collected']),j['keywords']) for j in (json.loads(f.read_text('utf-8')) for f in KW.glob('*.json'))),key=lambda x:x[0])
+    day,kws=snaps[-1]; cur=keep(kws)
+    old=[x for x in snaps if 12<=(day-x[0]).days<=24]  # 너무 가깝거나 오래된 자료와는 비교하지 않는다
+    pday,prev=None,None
+    if old: pday,p0=min(old,key=lambda x:abs((day-x[0]).days-14)); prev=keep(p0)
     rank=sorted(cur.items(),key=lambda x:-x[1]['n'])
     rise=[]
     if prev:
@@ -61,15 +65,15 @@ def trend(month):
         rise=[x for x in sorted(rise,key=lambda x:-x[1]) if x[1]>0][:5]
     deal={w:sum(v['n'] for k,v in cur.items() if w in k) for w in ('매매','전세','월세')}
     tot=sum(deal.values()) or 1
-    return {'month':month,'cloud':[[k,v['n'],v['g']] for k,v in rank[:30]],'top':[[k,v['n']] for k,v in rank[:5]],
+    return {'month':f'{day:%Y-%m}','date':day.isoformat(),'prevDate':pday.isoformat() if pday else None,'cloud':[[k,v['n'],v['g']] for k,v in rank[:30]],'top':[[k,v['n']] for k,v in rank[:5]],
             'rise':rise,'deal':{w:round(n/tot*100) for w,n in deal.items()},'hasPrev':bool(prev)}
 
 def main():
-    month=f'{NOW:%Y-%m}'; KW.mkdir(parents=True,exist_ok=True)
+    today=f'{NOW:%Y-%m-%d}'; KW.mkdir(parents=True,exist_ok=True)
     if '--only-trend' not in sys.argv:
         got=collect()
-        (KW/f'{month}.json').write_text(json.dumps({'collected':f'{NOW:%Y-%m-%d}','keywords':got},ensure_ascii=False,indent=0),'utf-8')
+        (KW/f'{today}.json').write_text(json.dumps({'collected':today,'keywords':got},ensure_ascii=False,indent=0),'utf-8')
         print(f'{len(got)}개 키워드 저장')
-    t=trend(month); OUT.mkdir(exist_ok=True)
+    t=trend(); OUT.mkdir(exist_ok=True)
     (OUT/'trend.json').write_text(json.dumps(t,ensure_ascii=False,separators=(',',':')),'utf-8'); print(json.dumps(t,ensure_ascii=False)[:600])
 if __name__=='__main__': main()
