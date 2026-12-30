@@ -1,8 +1,8 @@
 name: 관심 키워드 갱신
-# 매달 1일 아침 9시 13분(한국시간)에 네이버 검색광고 자료를 받는다.
+# 매주 월요일 아침 9시 13분(한국시간)에 네이버 검색광고 자료를 받는다.
 on:
   schedule:
-    - cron: '13 0 1 * *'
+    - cron: '13 0 * * 1'
   workflow_dispatch:
 permissions: {contents: write}
 concurrency: {group: data}
